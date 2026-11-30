@@ -1,0 +1,81 @@
+# Tide AI 官网（第一版）
+
+中英双语公司官网：首页（业务、案例、技术、愿景、加入、联系）+ 数据贡献者招募页。
+
+| 页面 | 中文 | 英文 |
+|---|---|---|
+| 首页 | `/` | `/en/` |
+| 招募页 | `/join/` | `/en/join/` |
+
+## 本地预览
+
+需要 Node.js（已装在 `D:\ClaudeWork\tools\nodejs`，并已加入 PATH）。在本文件夹打开终端：
+
+```powershell
+npm run dev
+```
+
+然后浏览器打开 http://localhost:4321 。改完文件保存，页面会自动刷新。
+
+## 最常改的地方
+
+| 想改什么 | 改哪个文件 |
+|---|---|
+| 邮箱、电话、微信、飞书报名表链接 | `src/site.config.ts` |
+| 中文文案 | `src/i18n/zh.ts` |
+| 英文文案 | `src/i18n/en.ts`（结构要和中文保持一致） |
+| 3D 案例图片 | `src/assets/cases/`（同名替换即可，构建时自动压缩） |
+| Logo | `src/components/Logo.astro`、`public/favicon.svg`（目前是临时标志） |
+| 颜色、字体 | `src/styles/global.css` 顶部的 `:root` |
+
+## 构建与上线
+
+```powershell
+npm run build
+```
+
+生成的 `dist/` 文件夹就是整个网站（纯静态文件），上传到服务器即可。香港服务器用 Nginx 的最小配置示例：
+
+```nginx
+server {
+  listen 80;
+  server_name your-domain.com;
+  root /var/www/tide-ai/dist;
+  index index.html;
+  location / { try_files $uri $uri/ =404; }
+  location /_astro/ { expires 1y; add_header Cache-Control "public, immutable"; }
+  gzip on;
+  gzip_types text/css application/javascript image/svg+xml;
+}
+```
+
+域名确定后，同时填写 `astro.config.mjs` 的 `site` 和 `src/site.config.ts` 的 `url`。HTTPS 证书可用免费的 Let's Encrypt。
+
+## 待补充
+
+- [ ] 邮箱 / 电话 / 微信（`src/site.config.ts`），目前页面显示“即将公布”
+- [ ] 飞书报名表链接（`joinFormUrl`），填好后招募页按钮自动启用
+- [ ] 语言采集、后训练数据的业务细节（目前是通用描述，待对照资料修改）
+- [ ] 正式 Logo
+- [ ] 愿景里的路线图（“2027 年初 成立”等）请确认是否对外公开
+- [ ] 招募页的结算规则（“首个任务即正式任务”“未通过验收不计费”）请确认与实际一致
+- [ ] 上线后：域名、HTTPS、站点地图、百度/谷歌收录
+
+## 已定的规则（别随手改）
+
+- **客户名称**：只写“头部互联网大厂”，不点名、不放 Logo（`showClientNames: false`）。需要客户书面同意才能改。
+- **3D 案例图**：来自“户型 3D Blender 交付”，已确认可公开展示。
+- **保密**：客户需求文档（含保密声明）里的数量、单价、模型名、项目代号等一律不上网站；网站只用通用描述。
+- **招募页**必须保留“不收取任何费用”的承诺，以和网上的兼职骗局区分开。
+
+## 技术构成
+
+| 组件 | 用途 | 许可证 |
+|---|---|---|
+| [Astro](https://astro.build) 7 | 网站框架，输出纯静态页面 | MIT |
+| [GSAP](https://gsap.com) 3 | 滚动与文字动效 | GSAP 标准免费许可（可商用） |
+| [Lenis](https://github.com/darkroomengineering/lenis) | 平滑滚动 | MIT |
+| Instrument Serif / Geist / Geist Mono / Noto Serif SC | 字体（本地托管，不依赖谷歌，国内可用） | SIL OFL 1.1 |
+| Simplex noise（Ashima Arts） | 首屏潮汐着色器 | MIT |
+
+动效都可以一键暂停（首屏右下角、页脚），并且尊重系统的“减少动态效果”设置。

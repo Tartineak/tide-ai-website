@@ -1,0 +1,292 @@
+---
+import Logo from './Logo.astro';
+import { getDict, homePath, joinPath, otherLang, pagePath, htmlLangOf, type Lang, type Page } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+}
+
+const { lang, page } = Astro.props;
+const t = getDict(lang);
+const home = homePath(lang);
+const anchor = (id: string) => (page === 'home' ? `#${id}` : `${home}#${id}`);
+const links = [
+  { href: anchor('services'), label: t.nav.services, current: false },
+  { href: anchor('case'), label: t.nav.case, current: false },
+  { href: anchor('technology'), label: t.nav.technology, current: false },
+  { href: anchor('vision'), label: t.nav.vision, current: false },
+  { href: joinPath(lang), label: t.nav.join, current: page === 'join' },
+];
+const alt = otherLang(lang);
+const altHref = pagePath(alt, page);
+---
+
+<header class="nav" data-nav>
+  <div class="wrap nav__row">
+    <a class="nav__brand" href={home} aria-label={t.a11y.home}><Logo /></a>
+
+    <nav class="nav__links" aria-label={t.a11y.mainNav}>
+      {
+        links.map((l) => (
+          <a class="nav__link" href={l.href} aria-current={l.current ? 'page' : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="nav__right">
+      <span class="nav__tide mono" aria-hidden="true">{t.nav.tide} <b data-tide>00</b>%</span>
+      <a class="nav__lang mono" href={altHref} hreflang={htmlLangOf(alt)} lang={htmlLangOf(alt)} title={t.nav.langLabel}>
+        {t.nav.lang}
+      </a>
+      <a class="btn btn--solid btn--small nav__cta" href="#contact">{t.nav.cta}</a>
+      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+        <span class="nav__burger-lines" aria-hidden="true"><i></i><i></i></span>
+        <span class="sr-only" data-menu-label data-open={t.a11y.menuOpen} data-close={t.a11y.menuClose}>{t.a11y.menuOpen}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="menu" id="site-menu" data-menu hidden>
+    <nav class="wrap menu__inner" aria-label={t.a11y.mainNav}>
+      {
+        links.map((l, i) => (
+          <a class="menu__link display" href={l.href}>
+            <span class="mono">{String(i + 1).padStart(2, '0')}</span>
+            {l.label}
+          </a>
+        ))
+      }
+      <a class="menu__link display" href="#contact"><span class="mono">06</span>{t.nav.contact}</a>
+      <a class="menu__lang mono" href={altHref} hreflang={htmlLangOf(alt)} lang={htmlLangOf(alt)}>{t.nav.langLabel}</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    transition:
+      background-color 0.4s ease,
+      border-color 0.4s ease,
+      backdrop-filter 0.4s ease;
+    border-bottom: 1px solid transparent;
+  }
+
+  .nav.is-scrolled {
+    background: rgba(7, 12, 17, 0.72);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    border-bottom-color: var(--line);
+  }
+
+  .nav.menu-open {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom-color: transparent;
+  }
+
+  .nav__row {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    height: var(--nav-h);
+  }
+
+  .nav__brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .nav__links {
+    display: flex;
+    gap: 4px;
+    margin-inline: auto;
+  }
+
+  .nav__link {
+    position: relative;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--fg-2);
+    transition: color 0.25s ease;
+  }
+
+  .nav__link::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 6px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .nav__link:hover,
+  .nav__link[aria-current='page'] {
+    color: var(--fg);
+  }
+
+  .nav__link:hover::after,
+  .nav__link[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+
+  .nav__right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .nav__tide {
+    color: var(--fg-3);
+    font-size: 11px;
+  }
+
+  .nav__tide b {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .nav__lang {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 6px;
+    color: var(--fg-2);
+    transition: color 0.25s ease;
+  }
+
+  .nav__lang:hover {
+    color: var(--fg);
+  }
+
+  .nav__burger {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid var(--line-2);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav__burger-lines {
+    position: relative;
+    width: 16px;
+    height: 8px;
+  }
+
+  .nav__burger-lines i {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background: currentColor;
+    transition:
+      transform 0.4s var(--ease),
+      top 0.4s var(--ease);
+  }
+
+  .nav__burger-lines i:first-child {
+    top: 0;
+  }
+
+  .nav__burger-lines i:last-child {
+    top: 6.5px;
+  }
+
+  .nav__burger[aria-expanded='true'] .nav__burger-lines i:first-child {
+    top: 3.25px;
+    transform: rotate(45deg);
+  }
+
+  .nav__burger[aria-expanded='true'] .nav__burger-lines i:last-child {
+    top: 3.25px;
+    transform: rotate(-45deg);
+  }
+
+  /* full-screen menu */
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: var(--ink-1);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    overflow-y: auto;
+  }
+
+  .menu.is-open {
+    opacity: 1;
+  }
+
+  .menu__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: calc(var(--nav-h) + 24px);
+    padding-bottom: 40px;
+  }
+
+  .menu__link {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(32px, 9vw, 48px);
+  }
+
+  .menu__link .mono {
+    color: var(--fg-3);
+  }
+
+  .menu__lang {
+    margin-top: 24px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    color: var(--fg-2);
+  }
+
+  @media (max-width: 1199px) {
+    .nav__tide {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .nav__links {
+      display: none;
+    }
+
+    .nav__right {
+      margin-left: auto;
+    }
+
+    .nav__burger {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .nav__cta,
+    .nav__lang {
+      display: none;
+    }
+  }
+</style>

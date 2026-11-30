@@ -1,0 +1,10 @@
+# 统一用 LF 换行，避免 Windows / Linux 服务器之间出现“整文件都变了”的假改动
+* text=auto eol=lf
+
+# 二进制文件，不做换行处理
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.woff2 binary

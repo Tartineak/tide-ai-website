@@ -1,0 +1,126 @@
+---
+import Logo from './Logo.astro';
+import MotionToggle from './MotionToggle.astro';
+import { getDict, homePath, joinPath, otherLang, pagePath, htmlLangOf, type Lang, type Page } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+}
+
+const { lang, page } = Astro.props;
+const t = getDict(lang);
+const home = homePath(lang);
+const anchor = (id: string) => (page === 'home' ? `#${id}` : `${home}#${id}`);
+const alt = otherLang(lang);
+const links = [
+  { href: anchor('services'), label: t.nav.services },
+  { href: anchor('case'), label: t.nav.case },
+  { href: anchor('technology'), label: t.nav.technology },
+  { href: anchor('vision'), label: t.nav.vision },
+  { href: joinPath(lang), label: t.nav.join },
+  { href: '#contact', label: t.nav.contact },
+];
+---
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <Logo size={34} />
+        <p class="footer__tagline">{t.footer.tagline}</p>
+      </div>
+      <nav class="footer__nav" aria-label={t.a11y.mainNav}>
+        {links.map((l) => <a class="link-line" href={l.href}>{l.label}</a>)}
+      </nav>
+    </div>
+    <div class="footer__bottom mono">
+      <span>{t.footer.rights} · {t.footer.city}</span>
+      <div class="footer__tools">
+        <a href={pagePath(alt, page)} hreflang={htmlLangOf(alt)} lang={htmlLangOf(alt)}>{t.nav.langLabel}</a>
+        <MotionToggle pause={t.motion.pause} play={t.motion.play} />
+        <a href="#main">{t.footer.top} ↑</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: clamp(56px, 8vw, 96px) 20px;
+    background: var(--ink-0);
+    border-top: 1px solid var(--line);
+  }
+
+  .footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 40px;
+    padding-bottom: clamp(48px, 7vw, 88px);
+  }
+
+  .footer__brand {
+    display: grid;
+    gap: 16px;
+  }
+
+  .footer__tagline {
+    color: var(--fg-2);
+  }
+
+  .footer__nav {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 6px 48px;
+    align-content: start;
+  }
+
+  .footer__nav a {
+    justify-self: start;
+    padding: 8px 0;
+    color: var(--fg-2);
+    transition: color 0.25s ease;
+  }
+
+  .footer__nav a:hover {
+    color: var(--fg);
+  }
+
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--fg-3);
+    font-size: 11px;
+  }
+
+  .footer__tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 24px;
+  }
+
+  .footer__tools a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--fg-2);
+    transition: color 0.25s ease;
+  }
+
+  .footer__tools a:hover {
+    color: var(--fg);
+  }
+
+  @media (max-width: 600px) {
+    .footer__nav {
+      grid-template-columns: repeat(2, auto);
+    }
+  }
+</style>

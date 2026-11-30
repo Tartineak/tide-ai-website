@@ -1,0 +1,57 @@
+---
+// 临时标志：月亮 + 两道潮汐。正式 Logo 设计好后替换这里即可。
+interface Props {
+  size?: number;
+}
+const { size = 28 } = Astro.props;
+---
+
+<span class="logo">
+  <svg class="logo__mark" viewBox="0 0 32 32" width={size} height={size} aria-hidden="true">
+    <circle cx="16" cy="10.5" r="5.2" fill="currentColor"></circle>
+    <path
+      d="M3 20.2c3.25 0 3.25-2.6 6.5-2.6s3.25 2.6 6.5 2.6 3.25-2.6 6.5-2.6 3.25 2.6 6.5 2.6"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"></path>
+    <path
+      class="logo__tide"
+      d="M3 26.2c3.25 0 3.25-2.6 6.5-2.6s3.25 2.6 6.5 2.6 3.25-2.6 6.5-2.6 3.25 2.6 6.5 2.6"
+      fill="none"
+      stroke-width="2"
+      stroke-linecap="round"></path>
+  </svg>
+  <span class="logo__word">Tide<span class="logo__ai">AI</span></span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--fg);
+  }
+
+  .logo__tide {
+    stroke: var(--accent);
+  }
+
+  .logo__word {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    font-family: var(--font-display);
+    font-size: 27px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+
+  .logo__ai {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--fg-2);
+    transform: translateY(-3px);
+  }
+</style>

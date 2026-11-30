@@ -1,0 +1,174 @@
+---
+// 后训练数据：一份评分细则逐条被判定，分数随之累加。
+interface Props {
+  t: { title: string; scoreLabel: string; items: { text: string; score: number; got: number }[] };
+}
+const { t } = Astro.props;
+const max = t.items.reduce((a, it) => a + it.score, 0);
+const total = t.items.reduce((a, it) => a + it.got, 0);
+---
+
+<div class="rv" data-seq data-interval="650" data-hold="3000">
+  <div class="rv__head">
+    <span class="mono rv__title">{t.title}</span>
+    <span class="rv__score">
+      <span class="mono">{t.scoreLabel}</span>
+      <b class="display" data-score>{total}</b>
+      <span class="rv__max display">/ {max}</span>
+    </span>
+  </div>
+  <ul class="rv__list">
+    {
+      t.items.map((it) => {
+        const full = it.got === it.score;
+        return (
+          <li class:list={['rv__row', full ? 'is-pass' : 'is-partial']} data-step data-got={it.got}>
+            <span class="rv__mark" aria-hidden="true">
+              {full ? (
+                <svg viewBox="0 0 16 16" width="14" height="14">
+                  <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 16 16" width="14" height="14">
+                  <circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+                  <path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor" />
+                </svg>
+              )}
+            </span>
+            <span class="rv__text">{it.text}</span>
+            <span class="mono rv__pts">
+              {it.got}/{it.score}
+            </span>
+          </li>
+        );
+      })
+    }
+  </ul>
+  <div class="rv__foot mono" aria-hidden="true">
+    <span>verifier.py</span>
+    <span>exit 0</span>
+  </div>
+</div>
+
+<style>
+  .rv {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius);
+    background: var(--ink-2);
+    overflow: hidden;
+  }
+
+  .rv__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .rv__title {
+    color: var(--fg-2);
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+
+  .rv__score {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .rv__score .mono {
+    color: var(--fg-3);
+  }
+
+  .rv__score b {
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1;
+    color: var(--fg);
+    min-width: 1.1ch;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rv__max {
+    font-size: 22px;
+    color: var(--fg-3);
+  }
+
+  .rv__list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 14px 20px;
+  }
+
+  .rv__row {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px dashed var(--line);
+    transition:
+      opacity 0.4s ease,
+      transform 0.6s var(--ease);
+  }
+
+  .rv__row:last-child {
+    border-bottom: 0;
+  }
+
+  .rv__mark {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+  }
+
+  .is-pass .rv__mark {
+    color: var(--ok);
+    background: rgba(123, 227, 166, 0.12);
+  }
+
+  .is-partial .rv__mark {
+    color: var(--warn);
+    background: rgba(242, 196, 107, 0.12);
+  }
+
+  .rv__text {
+    font-size: 15px;
+  }
+
+  .rv__pts {
+    color: var(--fg-3);
+  }
+
+  .rv.is-seq .rv__row:not(.is-shown) {
+    opacity: 0.18;
+  }
+
+  .rv.is-seq .rv__row:not(.is-shown) .rv__mark,
+  .rv.is-seq .rv__row:not(.is-shown) .rv__pts {
+    opacity: 0;
+  }
+
+  .rv__foot {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 20px;
+    border-top: 1px solid var(--line);
+    color: var(--fg-3);
+    font-size: 11px;
+    text-transform: none;
+  }
+</style>

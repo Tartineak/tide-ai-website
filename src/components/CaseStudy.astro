@@ -1,0 +1,159 @@
+---
+import { Picture } from 'astro:assets';
+import axo from '../assets/cases/axo.png';
+import living from '../assets/cases/living.png';
+import bedroom from '../assets/cases/bedroom.png';
+import study from '../assets/cases/study.png';
+import { getDict, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = getDict(Astro.props.lang);
+const c = t.case;
+const formats: ('avif' | 'webp')[] = ['avif', 'webp'];
+const shots = [
+  { src: living, alt: c.alts.living },
+  { src: bedroom, alt: c.alts.bedroom },
+  { src: study, alt: c.alts.study },
+];
+---
+
+<section class="section case" id="case" aria-labelledby="case-title">
+  <div class="wrap">
+    <div class="case__top">
+      <div class="case__copy">
+        <p class="mono label">{c.label}</p>
+        <h2 class="display h2" id="case-title" data-split>{c.title}</h2>
+        <p class="case__body">{c.body}</p>
+        <dl class="case__specs">
+          {
+            c.specs.map((s) => (
+              <div>
+                <dt class="mono">{s.k}</dt>
+                <dd>{s.v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <figure class="frame case__hero">
+        <Picture
+          src={axo}
+          alt={c.alts.axo}
+          widths={[640, 960, 1280, 1600]}
+          sizes="(min-width: 1024px) 56vw, 92vw"
+          formats={formats}
+          fallbackFormat="jpg"
+        />
+      </figure>
+    </div>
+
+    <div class="case__row">
+      {
+        shots.map((s) => (
+          <figure class="frame case__shot">
+            <Picture src={s.src} alt={s.alt} widths={[480, 800, 1200]} sizes="(min-width: 860px) 30vw, 92vw" formats={formats} fallbackFormat="jpg" />
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .case {
+    background: var(--sand);
+    color: var(--sand-ink);
+  }
+
+  .case .label {
+    color: var(--sand-fg-2);
+  }
+
+  .case :global(.display em) {
+    color: var(--sand-accent);
+  }
+
+  .case__top {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(32px, 5vw, 88px);
+    align-items: center;
+  }
+
+  .case__copy {
+    display: grid;
+    gap: 24px;
+  }
+
+  .case__body {
+    max-width: 32em;
+    color: var(--sand-fg-2);
+  }
+
+  .case__specs {
+    display: grid;
+    margin-top: 8px;
+    border-top: 1px solid var(--sand-line);
+  }
+
+  .case__specs div {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--sand-line);
+  }
+
+  .case__specs dt {
+    color: var(--sand-fg-2);
+    padding-top: 3px;
+  }
+
+  .frame {
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #5d636a;
+    box-shadow: 0 1px 0 rgba(22, 18, 13, 0.08);
+  }
+
+  .frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s var(--ease);
+  }
+
+  .frame:hover :global(img) {
+    transform: scale(1.025);
+  }
+
+  .case__hero {
+    aspect-ratio: 1600 / 1150;
+  }
+
+  .case__row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 24px);
+    margin-top: clamp(12px, 1.6vw, 24px);
+  }
+
+  .case__shot {
+    aspect-ratio: 1600 / 1050;
+  }
+
+  @media (max-width: 1023px) {
+    .case__top {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .case__row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

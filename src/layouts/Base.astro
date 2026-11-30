@@ -1,0 +1,64 @@
+---
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/geist';
+import '@fontsource/geist-mono/400.css';
+import '@fontsource/geist-mono/500.css';
+import '@fontsource/noto-serif-sc/500.css';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { getDict, htmlLangOf, pagePath, type Lang, type Page } from '../i18n';
+import { site } from '../site.config';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+}
+
+const { lang, page } = Astro.props;
+const t = getDict(lang);
+const title = page === 'join' ? t.meta.joinTitle : t.meta.title;
+const description = page === 'join' ? t.meta.joinDescription : t.meta.description;
+const abs = (p: string) => (site.url ? new URL(p, site.url).href : p);
+---
+
+<!doctype html>
+<html lang={htmlLangOf(lang)} data-page={page}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#070c11" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang="zh-CN" href={abs(pagePath('zh', page))} />
+    <link rel="alternate" hreflang="en" href={abs(pagePath('en', page))} />
+    {site.url && <link rel="canonical" href={abs(pagePath(lang, page))} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="Tide AI" />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          if (localStorage.getItem('tide-motion') === 'off') d.classList.add('motion-off');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.a11y.skip}</a>
+    <Nav lang={lang} page={page} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} page={page} />
+    <script>
+      import '../scripts/motion.ts';
+    </script>
+  </body>
+</html>

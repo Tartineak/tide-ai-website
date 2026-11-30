@@ -1,0 +1,87 @@
+---
+// 首屏背景：实时渲染的“等深线潮汐”（WebGL，见 scripts/tide-gl.ts）。
+// 不支持 WebGL 的设备会看到下面这张静态线条图。
+interface Props {
+  variant?: 'full' | 'soft';
+}
+const { variant = 'full' } = Astro.props;
+
+const W = 1600;
+const H = 1000;
+const lines = Array.from({ length: 30 }, (_, i) => {
+  const y0 = 50 + i * 32;
+  const amp = 8 + (i % 6) * 3.2;
+  const ph = i * 0.62;
+  let d = `M-20 ${y0}`;
+  for (let x = 0; x <= W + 40; x += 32) {
+    const y = y0 + Math.sin(x / 210 + ph) * amp + Math.sin(x / 83 + ph * 1.9) * amp * 0.4;
+    d += ` L${x} ${y.toFixed(1)}`;
+  }
+  return { d, major: i % 5 === 0 };
+});
+---
+
+<div class:list={['tide', `tide--${variant}`]} aria-hidden="true">
+  <svg class="tide__fallback" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice">
+    {lines.map((l) => <path d={l.d} class:list={[{ maj: l.major }]} />)}
+  </svg>
+  <canvas class="tide__gl" data-tide-gl></canvas>
+  <div class="tide__shade"></div>
+</div>
+
+<style>
+  .tide {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: var(--ink-1);
+    overflow: hidden;
+  }
+
+  .tide__fallback {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: rgba(150, 188, 194, 0.16);
+    stroke-width: 1;
+    transition: opacity 1.6s ease;
+  }
+
+  .tide__fallback .maj {
+    stroke: rgba(92, 225, 230, 0.3);
+    stroke-width: 1.4;
+  }
+
+  .tide__gl {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.8s ease;
+  }
+
+  .tide.gl-ready .tide__gl {
+    opacity: 1;
+  }
+
+  .tide.gl-ready .tide__fallback {
+    opacity: 0;
+  }
+
+  .tide__shade {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(115% 85% at 16% 64%, rgba(7, 12, 17, 0.84) 0%, rgba(7, 12, 17, 0.5) 42%, rgba(7, 12, 17, 0) 74%),
+      linear-gradient(180deg, rgba(7, 12, 17, 0.72) 0%, rgba(7, 12, 17, 0) 22%, rgba(7, 12, 17, 0) 70%, rgba(7, 12, 17, 0.95) 100%);
+  }
+
+  .tide--soft .tide__shade {
+    background:
+      radial-gradient(120% 90% at 18% 60%, rgba(7, 12, 17, 0.9) 0%, rgba(7, 12, 17, 0.6) 45%, rgba(7, 12, 17, 0.15) 80%),
+      linear-gradient(180deg, rgba(7, 12, 17, 0.75) 0%, rgba(7, 12, 17, 0) 25%, rgba(7, 12, 17, 0) 65%, rgba(7, 12, 17, 1) 100%);
+  }
+</style>

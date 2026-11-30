@@ -1,0 +1,126 @@
+---
+import TideBackdrop from './TideBackdrop.astro';
+import Arrow from './Arrow.astro';
+import MotionToggle from './MotionToggle.astro';
+import { getDict, joinPath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getDict(lang);
+---
+
+<section class="hero" data-hero aria-labelledby="hero-title">
+  <TideBackdrop />
+
+  <div class="wrap hero__inner">
+    <p class="mono hero__eyebrow hero-in" style="--d: 0.05s">{t.hero.eyebrow}</p>
+    <h1 class="display hero__title" id="hero-title">
+      {
+        t.hero.title.map((line, i) => (
+          <span class="hero__line">
+            <span class="hero__line-i" style={`--d: ${(0.12 + i * 0.12).toFixed(2)}s`} set:html={line} />
+          </span>
+        ))
+      }
+    </h1>
+    <div class="hero__bottom">
+      <p class="lead hero__sub hero-in" style="--d: 0.5s">{t.hero.sub}</p>
+      <div class="hero__actions hero-in" style="--d: 0.62s">
+        <a class="btn btn--solid" href="#contact">{t.hero.primary}<Arrow /></a>
+        <a class="btn btn--ghost" href={joinPath(lang)}>{t.hero.secondary}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap hero__strip mono hero-in" style="--d: 0.8s">
+    <span>{t.hero.city}</span>
+    <span class="hero__coords">{t.hero.coords}</span>
+    <span>{t.hero.timeLabel} <time data-clock>--:--</time></span>
+    <MotionToggle pause={t.motion.pause} play={t.motion.play} />
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100svh;
+    padding-top: var(--nav-h);
+    overflow: hidden;
+  }
+
+  .hero__inner {
+    position: relative;
+    z-index: 2;
+    padding-bottom: clamp(36px, 7vh, 88px);
+  }
+
+  .hero__eyebrow {
+    color: var(--fg-2);
+    margin-bottom: clamp(18px, 3vh, 32px);
+  }
+
+  .hero__title {
+    font-size: clamp(52px, 9.4vw, 160px);
+  }
+
+  :global(html:lang(zh-CN)) .hero__title {
+    font-size: clamp(46px, 8vw, 136px);
+  }
+
+  .hero__bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 28px 56px;
+    margin-top: clamp(28px, 5vh, 56px);
+  }
+
+  .hero__sub {
+    max-width: 34em;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .hero__strip {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 14px;
+    border-top: 1px solid var(--line);
+    color: var(--fg-3);
+  }
+
+  @media (max-width: 900px) {
+    .hero__bottom {
+      grid-template-columns: 1fr;
+    }
+
+    .hero__coords {
+      display: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero__actions .btn {
+      flex: 1 1 100%;
+    }
+
+    .hero__strip > span:first-child {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Intro from '../components/Intro.astro';
+import Services from '../components/Services.astro';
+import CaseStudy from '../components/CaseStudy.astro';
+import Technology from '../components/Technology.astro';
+import Vision from '../components/Vision.astro';
+import JoinTeaser from '../components/JoinTeaser.astro';
+import Contact from '../components/Contact.astro';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<Base lang={lang} page="home">
+  <Hero lang={lang} />
+  <Intro lang={lang} />
+  <Services lang={lang} />
+  <CaseStudy lang={lang} />
+  <Technology lang={lang} />
+  <Vision lang={lang} />
+  <JoinTeaser lang={lang} />
+  <Contact lang={lang} />
+</Base>

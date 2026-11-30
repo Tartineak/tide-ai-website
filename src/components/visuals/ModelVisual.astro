@@ -1,0 +1,179 @@
+---
+// 3D：同一张户型俯视图，上层“精模”从上往下扫出来，下层是“白模”。
+import { Picture } from 'astro:assets';
+import plan from '../../assets/cases/plan-top.png';
+
+interface Props {
+  t: { wire: string; final: string; viewport: string; alt: string };
+}
+const { t } = Astro.props;
+const pic = {
+  widths: [420, 640, 900],
+  sizes: '(min-width: 1024px) 30vw, 80vw',
+  formats: ['avif', 'webp'] as ('avif' | 'webp')[],
+  fallbackFormat: 'jpg' as const,
+};
+---
+
+<div class="mv">
+  <div class="mv__bar mono">
+    <span>{t.viewport}</span>
+    <span class="mv__legend"><i class="is-wire"></i>{t.wire}<i class="is-final"></i>{t.final}</span>
+  </div>
+  <div class="mv__stage">
+    <div class="mv__frame">
+      <Picture src={plan} alt="" class="mv__img mv__img--wire" {...pic} />
+      <div class="mv__render">
+        <Picture src={plan} alt={t.alt} class="mv__img" {...pic} />
+      </div>
+      <span class="mv__scan" aria-hidden="true"></span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .mv {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius);
+    background: #5d636a;
+    overflow: hidden;
+  }
+
+  .mv__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #3d4248;
+    color: #c9cfd3;
+    font-size: 11px;
+    text-transform: none;
+    letter-spacing: 0.04em;
+  }
+
+  .mv__legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mv__legend i {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+  }
+
+  .mv__legend .is-wire {
+    background: #e9e9e6;
+  }
+
+  .mv__legend .is-final {
+    margin-left: 6px;
+    background: #b8603f;
+  }
+
+  .mv__stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: center;
+  }
+
+  .mv__frame {
+    position: relative;
+    height: 100%;
+    aspect-ratio: 1300 / 1730;
+    max-width: 100%;
+  }
+
+  .mv__frame :global(picture),
+  .mv__render {
+    position: absolute;
+    inset: 0;
+  }
+
+  .mv__frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* 白模：去色、提亮，像一层还没上材质的白色模型 */
+  .mv__frame :global(.mv__img--wire) {
+    filter: grayscale(1) brightness(1.32) contrast(0.82);
+  }
+
+  .mv__render {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .mv__scan {
+    position: absolute;
+    left: -4%;
+    right: -4%;
+    top: 0;
+    height: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 18px 2px rgba(92, 225, 230, 0.55);
+    opacity: 0;
+  }
+
+  :global([data-on]) .mv__render {
+    animation: mvReveal 7s var(--ease) infinite;
+  }
+
+  :global([data-on]) .mv__scan {
+    animation: mvScan 7s var(--ease) infinite;
+  }
+
+  @keyframes mvReveal {
+    0%,
+    6% {
+      clip-path: inset(0 0 100% 0);
+      opacity: 1;
+    }
+    56%,
+    82% {
+      clip-path: inset(0 0 0 0);
+      opacity: 1;
+    }
+    90% {
+      clip-path: inset(0 0 0 0);
+      opacity: 0;
+    }
+    91%,
+    100% {
+      clip-path: inset(0 0 100% 0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes mvScan {
+    0%,
+    6% {
+      top: 0%;
+      opacity: 1;
+    }
+    56% {
+      top: 100%;
+      opacity: 1;
+    }
+    60%,
+    100% {
+      top: 100%;
+      opacity: 0;
+    }
+  }
+</style>

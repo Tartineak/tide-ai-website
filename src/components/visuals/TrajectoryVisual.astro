@@ -1,0 +1,207 @@
+---
+// Agent 轨迹：一个任务被一步步“执行”出来（观察 → 操作 → 思考 → 校验）。
+interface Props {
+  t: {
+    title: string;
+    status: string;
+    env: string;
+    meta: string;
+    steps: { type: string; text: string }[];
+  };
+}
+const { t } = Astro.props;
+---
+
+<div class="traj" data-seq data-interval="850" data-hold="2800">
+  <div class="traj__bar">
+    <span class="traj__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="mono traj__title">{t.title}</span>
+    <span class="mono traj__status"><i aria-hidden="true"></i>{t.status}</span>
+  </div>
+  <ol class="traj__log">
+    {
+      t.steps.map((s, i) => (
+        <li class:list={['traj__row', `is-${s.type}`]} data-step>
+          <span class="mono traj__n">{String(i + 1).padStart(2, '0')}</span>
+          <span class="mono traj__type">{s.type}</span>
+          <span class="traj__text">{s.text}</span>
+        </li>
+      ))
+    }
+  </ol>
+  <div class="traj__foot mono" aria-hidden="true">
+    <span>{t.env}</span>
+    <span>{t.meta}</span>
+  </div>
+</div>
+
+<style>
+  .traj {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius);
+    background:
+      linear-gradient(180deg, rgba(92, 225, 230, 0.05), transparent 40%),
+      var(--ink-2);
+    overflow: hidden;
+  }
+
+  .traj__bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .traj__dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .traj__dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line-2);
+  }
+
+  .traj__title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--fg-2);
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+
+  .traj__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+  }
+
+  .traj__status i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+
+  .traj__log {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 18px;
+  }
+
+  .traj__row {
+    display: grid;
+    grid-template-columns: 26px 64px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    transition:
+      opacity 0.45s ease,
+      transform 0.6s var(--ease),
+      background-color 0.6s ease;
+  }
+
+  .traj__n {
+    color: var(--fg-3);
+  }
+
+  .traj__type {
+    font-size: 11px;
+  }
+
+  .traj__text {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--fg);
+    overflow-wrap: anywhere;
+  }
+
+  .is-observe .traj__type {
+    color: var(--fg-3);
+  }
+
+  .is-act .traj__type {
+    color: var(--accent);
+  }
+
+  .is-think .traj__type {
+    color: var(--warn);
+  }
+
+  .is-think .traj__text {
+    color: var(--fg-2);
+    font-family: var(--font-sans);
+    font-style: italic;
+  }
+
+  :global(html:lang(zh-CN)) .is-think .traj__text {
+    font-style: normal;
+  }
+
+  .is-verify .traj__type,
+  .is-verify .traj__text {
+    color: var(--ok);
+  }
+
+  /* sequencer states */
+  .traj.is-seq .traj__row:not(.is-shown) {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .traj.is-seq .traj__row.is-current {
+    background: rgba(92, 225, 230, 0.07);
+  }
+
+  .traj__foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    border-top: 1px solid var(--line);
+    color: var(--fg-3);
+    font-size: 11px;
+    text-transform: none;
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.25;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .traj__row {
+      grid-template-columns: 22px minmax(0, 1fr);
+    }
+
+    .traj__type {
+      display: none;
+    }
+
+    .traj__text {
+      font-size: 12px;
+    }
+  }
+</style>

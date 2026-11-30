@@ -1,0 +1,140 @@
+---
+import { getDict, type Lang } from '../i18n';
+import { site } from '../site.config';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = getDict(Astro.props.lang);
+const c = t.contact;
+const rows = [
+  { key: 'email', label: c.rows.email, value: site.contact.email, href: site.contact.email ? `mailto:${site.contact.email}` : '', copy: true },
+  { key: 'phone', label: c.rows.phone, value: site.contact.phone, href: site.contact.phone ? `tel:${site.contact.phone.replace(/\s+/g, '')}` : '', copy: true },
+  { key: 'wechat', label: c.rows.wechat, value: site.contact.wechat, href: '', copy: true },
+  { key: 'city', label: c.rows.city, value: c.cityValue, href: '', copy: false },
+];
+---
+
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact__grid">
+    <div class="contact__copy">
+      <p class="mono label">{c.label}</p>
+      <h2 class="display contact__title" id="contact-title" data-split>{c.title}</h2>
+      <p class="lead">{c.body}</p>
+    </div>
+
+    <dl class="contact__list">
+      {
+        rows.map((r) => (
+          <div class="contact__row">
+            <dt class="mono">{r.label}</dt>
+            <dd>
+              {r.value ? (
+                r.href ? (
+                  <a class="contact__value link-line" href={r.href}>
+                    {r.value}
+                  </a>
+                ) : (
+                  <span class="contact__value">{r.value}</span>
+                )
+              ) : (
+                <span class="contact__value is-pending">{c.pending}</span>
+              )}
+              {r.value && r.copy && (
+                <button class="contact__copybtn mono" type="button" data-copy={r.value} data-idle={c.copy} data-done={c.copied}>
+                  <span data-copy-label>{c.copy}</span>
+                </button>
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .contact {
+    border-top: 1px solid var(--line);
+  }
+
+  .contact__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(40px, 6vw, 112px);
+    align-items: end;
+  }
+
+  .contact__copy {
+    display: grid;
+    gap: 22px;
+  }
+
+  .contact__title {
+    font-size: clamp(48px, 7.4vw, 120px);
+  }
+
+  :global(html:lang(zh-CN)) .contact__title {
+    font-size: clamp(40px, 6vw, 96px);
+  }
+
+  .contact__list {
+    border-top: 1px solid var(--line-2);
+  }
+
+  .contact__row {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+    min-height: 68px;
+    border-bottom: 1px solid var(--line-2);
+  }
+
+  .contact__row dt {
+    color: var(--fg-3);
+  }
+
+  .contact__row dd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .contact__value {
+    font-size: clamp(17px, 1.4vw, 20px);
+    overflow-wrap: anywhere;
+  }
+
+  .contact__value.is-pending {
+    color: var(--fg-3);
+  }
+
+  .contact__copybtn {
+    flex: none;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    color: var(--fg-2);
+    transition:
+      color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.3s var(--ease);
+  }
+
+  .contact__copybtn:hover {
+    color: var(--fg);
+    border-color: var(--fg-2);
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 900px) {
+    .contact__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
