@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import InsightsList from '../components/InsightsList.astro';
+import Glossary from '../components/Glossary.astro';
+import Arrow from '../components/Arrow.astro';
+import { getDict, contactHref, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ins = getDict(lang).insights;
+---
+
+<Base lang={lang} page="insights">
+  <section class="ip-hero" aria-labelledby="ip-title">
+    <div class="wrap ip-hero__inner">
+      <h1 class="display ip-hero__title" id="ip-title">{ins.pageTitle}</h1>
+      <p class="lead ip-hero__sub">{ins.pageSub}</p>
+    </div>
+  </section>
+
+  <section class="ip-list" aria-labelledby="ip-title">
+    <div class="wrap">
+      <InsightsList lang={lang} />
+    </div>
+  </section>
+
+  <Glossary lang={lang} />
+
+  <section class="section ip-cta" aria-label={ins.ctaTitle}>
+    <div class="wrap ip-cta__inner">
+      <p class="display ip-cta__title">{ins.ctaTitle}</p>
+      <a class="btn btn--solid" href={contactHref(lang, 'insights')}>{ins.cta}<Arrow /></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ip-hero {
+    padding-top: calc(var(--nav-h) + clamp(56px, 12vh, 140px));
+    padding-bottom: clamp(48px, 8vh, 88px);
+    background:
+      radial-gradient(60% 80% at 80% 0%, rgba(92, 225, 230, 0.07), transparent 70%),
+      var(--ink-1);
+  }
+
+  .ip-hero__inner {
+    display: grid;
+    gap: 20px;
+  }
+
+  .ip-hero__title {
+    font-size: clamp(56px, 9vw, 140px);
+  }
+
+  .ip-hero__sub {
+    max-width: 34em;
+  }
+
+  .ip-list {
+    padding-bottom: clamp(24px, 4vh, 48px);
+  }
+
+  .ip-cta__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line-2);
+  }
+
+  .ip-cta__title {
+    font-size: clamp(28px, 3vw, 44px);
+  }
+</style>

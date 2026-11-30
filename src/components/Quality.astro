@@ -1,0 +1,179 @@
+---
+// 质量与规模：五道质检关 + 数据看板（只有在 site.config.ts 里填了真实数字才显示）
+import { getDict, type Lang } from '../i18n';
+import { phrase } from '../lib/phrase';
+import { site } from '../site.config';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const q = getDict(lang).quality;
+const stats = site.stats;
+---
+
+<section class="section quality" id="quality" aria-labelledby="quality-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="display h2" id="quality-title" set:html={phrase(q.title, lang)} />
+      <p class="lead">{q.sub}</p>
+    </div>
+
+    {
+      stats.length > 0 && (
+        <dl class="stats">
+          {stats.map((s) => (
+            <div class="stats__item">
+              <dt>{lang === 'zh' ? s.zh : s.en}</dt>
+              <dd class="display">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+
+    <div class="q">
+      <div class="q__funnel" aria-hidden="true">
+        {
+          q.layers.map((_, i) => (
+            <span class="q__bar" style={`--i: ${i}`}>
+              <b class="mono">{String(i + 1).padStart(2, '0')}</b>
+            </span>
+          ))
+        }
+        <span class="q__out mono">OK</span>
+      </div>
+      <ol class="q__list">
+        {
+          q.layers.map((l, i) => (
+            <li class="q__item">
+              <span class="mono q__no">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="q__title">{l.title}</h3>
+              <p class="q__text">{l.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .quality {
+    background:
+      radial-gradient(70% 60% at 85% 10%, rgba(92, 225, 230, 0.05), transparent 70%),
+      var(--ink-0);
+  }
+
+  /* ---------- numbers (only when real numbers exist) ---------- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    margin-bottom: clamp(48px, 7vw, 96px);
+    border-top: 1px solid var(--line-2);
+  }
+
+  .stats__item {
+    display: grid;
+    gap: 10px;
+    padding: 22px 24px 0 0;
+  }
+
+  .stats__item dt {
+    font-size: 13px;
+    color: var(--fg-3);
+  }
+
+  .stats__item dd {
+    font-size: clamp(36px, 4vw, 60px);
+    line-height: 1;
+    color: var(--fg);
+  }
+
+  /* ---------- five gates ---------- */
+  .q {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(32px, 6vw, 112px);
+    align-items: center;
+  }
+
+  .q__funnel {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+  }
+
+  .q__bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(100% - var(--i) * 13%);
+    height: 52px;
+    border: 1px solid rgba(92, 225, 230, calc(0.18 + var(--i) * 0.12));
+    border-radius: 999px;
+    background: rgba(92, 225, 230, calc(0.03 + var(--i) * 0.035));
+  }
+
+  .q__bar b {
+    font-weight: 500;
+    color: var(--fg-2);
+  }
+
+  .q__out {
+    margin-top: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 500;
+  }
+
+  .q__list {
+    border-top: 1px solid var(--line-2);
+  }
+
+  .q__item {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 6px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .q__no {
+    grid-row: 1 / span 2;
+    padding-top: 4px;
+    color: var(--accent);
+  }
+
+  .q__title {
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .q__text {
+    grid-column: 2;
+    color: var(--fg-2);
+    font-size: 15px;
+  }
+
+  @media (max-width: 900px) {
+    .q {
+      grid-template-columns: 1fr;
+    }
+
+    .q__funnel {
+      max-width: 420px;
+      width: 100%;
+      justify-self: center;
+    }
+
+    .q__bar {
+      height: 40px;
+    }
+  }
+</style>

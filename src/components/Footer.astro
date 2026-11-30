@@ -1,11 +1,12 @@
 ---
 import Logo from './Logo.astro';
 import MotionToggle from './MotionToggle.astro';
-import { getDict, homePath, joinPath, otherLang, pagePath, htmlLangOf, contactHref, type Lang, type Page } from '../i18n';
+import { getDict, homePath, joinPath, insightsPath, otherLang, pagePath, htmlLangOf, contactHref, type Lang, type Page } from '../i18n';
 
 interface Props {
   lang: Lang;
   page: Page;
+  alt?: string;
 }
 
 const { lang, page } = Astro.props;
@@ -17,10 +18,13 @@ const links = [
   { href: anchor('services'), label: t.nav.services },
   { href: anchor('case'), label: t.nav.case },
   { href: anchor('technology'), label: t.nav.technology },
+  { href: anchor('process'), label: t.nav.process },
+  { href: insightsPath(lang), label: t.nav.insights },
   { href: anchor('vision'), label: t.nav.vision },
   { href: joinPath(lang), label: t.nav.join },
   { href: contactHref(lang, page), label: t.nav.contact },
 ];
+const altHref = Astro.props.alt ?? pagePath(alt, page);
 ---
 
 <footer class="footer">
@@ -37,7 +41,7 @@ const links = [
     <div class="footer__bottom">
       <span>{t.footer.rights} · {t.footer.city}</span>
       <div class="footer__tools">
-        <a href={pagePath(alt, page)} hreflang={htmlLangOf(alt)} lang={htmlLangOf(alt)}>{t.nav.langLabel}</a>
+        <a href={altHref} hreflang={htmlLangOf(alt)} lang={htmlLangOf(alt)}>{t.nav.langLabel}</a>
         <MotionToggle pause={t.motion.pause} play={t.motion.play} />
         <a href="#main" class="footer__top-link">
           {t.footer.top}

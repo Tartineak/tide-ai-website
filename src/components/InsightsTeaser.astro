@@ -1,0 +1,51 @@
+---
+// 首页的“观点”入口：3 篇文章 + 查看全部
+import InsightsList from './InsightsList.astro';
+import Arrow from './Arrow.astro';
+import { getDict, insightsPath, type Lang } from '../i18n';
+import { phrase } from '../lib/phrase';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ins = getDict(lang).insights;
+---
+
+<section class="section insights" id="insights" aria-labelledby="insights-title">
+  <div class="wrap">
+    <div class="it__head">
+      <div class="section-head it__copy">
+        <h2 class="display h2" id="insights-title" set:html={phrase(ins.title, lang)} />
+        <p class="lead">{ins.sub}</p>
+      </div>
+      <a class="btn btn--ghost it__all" href={insightsPath(lang)}>{ins.all}<Arrow /></a>
+    </div>
+    <InsightsList lang={lang} />
+  </div>
+</section>
+
+<style>
+  .it__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0 32px;
+  }
+
+  .it__copy {
+    flex: 1 1 520px;
+  }
+
+  .it__all {
+    margin-bottom: clamp(44px, 6vw, 88px);
+  }
+
+  @media (max-width: 700px) {
+    .it__all {
+      margin: 0 0 36px;
+    }
+  }
+</style>

@@ -21,7 +21,16 @@ export const site = {
    * 飞书表单链接（数据贡献者报名）。
    * 在飞书里创建表单 → 复制“分享链接”→ 粘贴到这里，报名按钮会自动启用。
    */
-  joinFormUrl: '',
+  joinFormUrl: 'https://scndoh78o3dq.feishu.cn/share/base/shrcnzJy3yrGSKEpth84RZKzj9d?theme=dark',
+
+  /**
+   * 数据看板：只有填了真实数字才会在首页显示（为空时整块隐藏）。
+   * 不要填估计或编造的数字——客户会核实，《反不正当竞争法》也禁止虚假宣传。
+   * 示例：
+   *   { value: '120 万+', zh: '累计交付数据（条）', en: 'Data items delivered' },
+   *   { value: '3,000+', zh: '语音数据（小时）', en: 'Hours of speech' },
+   */
+  stats: [] as { value: string; zh: string; en: string }[],
 
   /**
    * 是否公开客户名称。必须先取得客户的书面同意。

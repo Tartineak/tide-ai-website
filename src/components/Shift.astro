@@ -1,0 +1,155 @@
+---
+// “Agent 时代，训练数据变了”：三个转变，过去 → 现在 → 所以
+import { getDict, type Lang } from '../i18n';
+import { phrase } from '../lib/phrase';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const s = getDict(lang).shift;
+---
+
+<section class="section shift" id="shift" aria-labelledby="shift-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="display h2" id="shift-title" set:html={phrase(s.title, lang)} />
+      <p class="lead">{s.sub}</p>
+    </div>
+
+    <ol class="shift__list">
+      {
+        s.items.map((it) => (
+          <li class="shift__item">
+            <h3 class="display shift__name" set:html={phrase(it.name, lang)} />
+            <dl class="shift__dl">
+              <div class="shift__row is-before">
+                <dt>{s.before}</dt>
+                <dd>{it.before}</dd>
+              </div>
+              <div class="shift__row is-after">
+                <dt>{s.after}</dt>
+                <dd>{it.after}</dd>
+              </div>
+            </dl>
+            <p class="shift__so">
+              <span class="shift__so-label">{s.so}</span>
+              <span>{it.so}</span>
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .shift__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--line-2);
+  }
+
+  .shift__item {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 24px;
+    padding: 28px 28px 8px 0;
+  }
+
+  .shift__item + .shift__item {
+    padding-left: 28px;
+    border-left: 1px solid var(--line);
+  }
+
+  .shift__name {
+    font-size: clamp(24px, 2.2vw, 32px);
+    line-height: 1.2;
+  }
+
+  .shift__dl {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+
+  .shift__row {
+    position: relative;
+    display: grid;
+    gap: 4px;
+    padding-left: 18px;
+  }
+
+  .shift__row::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1px solid var(--fg-3);
+  }
+
+  .shift__row dt {
+    font-size: 13px;
+    color: var(--fg-3);
+  }
+
+  .shift__row.is-before dd {
+    color: var(--fg-3);
+    text-decoration: line-through;
+    text-decoration-color: rgba(111, 129, 134, 0.6);
+  }
+
+  .shift__row.is-after::before {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+
+  .shift__row.is-after dd {
+    color: var(--fg);
+  }
+
+  /* the thread between before and after */
+  .shift__row.is-after::after {
+    content: '';
+    position: absolute;
+    left: 3px;
+    bottom: calc(100% - 0.55em + 1px);
+    height: 14px;
+    width: 1px;
+    background: linear-gradient(var(--fg-3), var(--accent));
+  }
+
+  .shift__so {
+    display: grid;
+    gap: 4px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--line-2);
+    color: var(--accent);
+    font-size: 15px;
+  }
+
+  .shift__so-label {
+    font-size: 13px;
+    color: var(--fg-3);
+  }
+
+  @media (max-width: 960px) {
+    .shift__list {
+      grid-template-columns: 1fr;
+    }
+
+    .shift__item,
+    .shift__item + .shift__item {
+      padding: 28px 0;
+      border-left: 0;
+    }
+
+    .shift__item + .shift__item {
+      border-top: 1px solid var(--line);
+    }
+  }
+</style>

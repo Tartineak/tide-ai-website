@@ -1,0 +1,103 @@
+---
+// 观点文章页模板：文章正文写在各自的页面文件里（src/pages/insights/*.astro）
+import Base from './Base.astro';
+import Arrow from '../components/Arrow.astro';
+import { getDict, insightsPath, articlePath, otherLang, contactHref, type Lang } from '../i18n';
+import { phrase } from '../lib/phrase';
+
+interface Props {
+  lang: Lang;
+  slug: string;
+}
+
+const { lang, slug } = Astro.props;
+const t = getDict(lang);
+const a = t.insights.articles.find((x) => x.slug === slug);
+if (!a) throw new Error(`Unknown article slug: ${slug}`);
+---
+
+<Base lang={lang} page="insights" title={`${a.title} · Tide AI`} description={a.summary} alt={articlePath(otherLang(lang), slug)}>
+  <article class="art">
+    <header class="wrap art__head">
+      <a class="art__back" href={insightsPath(lang)}>
+        <span class="art__back-arrow" aria-hidden="true"><Arrow /></span>
+        {t.insights.back}
+      </a>
+      <p class="mono art__meta">{a.date} · {t.insights.read.replace('{n}', String(a.minutes))}</p>
+      <h1 class="display art__title" set:html={phrase(a.title, lang)} />
+    </header>
+
+    <div class="wrap">
+      <div class="prose">
+        <slot />
+      </div>
+    </div>
+
+    <aside class="wrap art__cta" aria-label={t.insights.ctaTitle}>
+      <p class="display art__cta-title">{t.insights.ctaTitle}</p>
+      <a class="btn btn--solid" href={contactHref(lang, 'insights')}>{t.insights.cta}<Arrow /></a>
+    </aside>
+  </article>
+</Base>
+
+<style>
+  .art {
+    padding-top: calc(var(--nav-h) + clamp(40px, 8vh, 96px));
+    padding-bottom: clamp(80px, 12vh, 140px);
+  }
+
+  .art__head {
+    display: grid;
+    gap: 18px;
+    max-width: calc(46rem + 2 * var(--gutter));
+    margin-bottom: clamp(36px, 6vh, 64px);
+  }
+
+  .art__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    justify-self: start;
+    min-height: 44px;
+    color: var(--fg-2);
+    font-size: 14px;
+    transition: color 0.25s ease;
+  }
+
+  .art__back:hover {
+    color: var(--fg);
+  }
+
+  .art__back-arrow {
+    display: inline-flex;
+    transform: rotate(180deg);
+  }
+
+  .art__meta {
+    color: var(--fg-3);
+  }
+
+  .art__title {
+    font-size: clamp(34px, 4.6vw, 64px);
+  }
+
+  :global(html:lang(zh-CN)) .art__title {
+    font-size: clamp(28px, 3.8vw, 52px);
+  }
+
+  .art__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: calc(46rem + 2 * var(--gutter));
+    margin-top: clamp(56px, 9vh, 96px);
+    padding-top: 32px;
+    border-top: 1px solid var(--line-2);
+  }
+
+  .art__cta-title {
+    font-size: clamp(24px, 2.4vw, 34px);
+  }
+</style>

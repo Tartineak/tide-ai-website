@@ -2,27 +2,40 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Intro from '../components/Intro.astro';
+import Shift from '../components/Shift.astro';
 import Services from '../components/Services.astro';
+import Industries from '../components/Industries.astro';
 import CaseStudy from '../components/CaseStudy.astro';
 import Technology from '../components/Technology.astro';
+import Quality from '../components/Quality.astro';
+import Process from '../components/Process.astro';
+import Faq from '../components/Faq.astro';
+import InsightsTeaser from '../components/InsightsTeaser.astro';
 import Vision from '../components/Vision.astro';
 import JoinTeaser from '../components/JoinTeaser.astro';
 import Contact from '../components/Contact.astro';
-import type { Lang } from '../i18n';
+import { getDict, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
+const t = getDict(lang);
 ---
 
 <Base lang={lang} page="home">
   <Hero lang={lang} />
   <Intro lang={lang} />
+  <Shift lang={lang} />
   <Services lang={lang} />
+  <Industries lang={lang} />
   <CaseStudy lang={lang} />
   <Technology lang={lang} />
+  <Quality lang={lang} />
+  <Process lang={lang} />
+  <Faq id="client-faq" title={t.clientFaq.title} items={t.clientFaq.items} lang={lang} />
+  <InsightsTeaser lang={lang} />
   <Vision lang={lang} />
   <JoinTeaser lang={lang} />
   <Contact lang={lang} />

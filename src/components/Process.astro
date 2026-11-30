@@ -1,0 +1,244 @@
+---
+// 合作流程（写给客户）：3 个阶段、5 个步骤，编号连续
+import { getDict, type Lang } from '../i18n';
+import { phrase } from '../lib/phrase';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const p = getDict(lang).process;
+
+let count = 0;
+const phases = p.phases.map((ph) => ({
+  name: ph.name,
+  steps: ph.steps.map((s) => ({ ...s, no: String(++count).padStart(2, '0') })),
+}));
+const total = count;
+---
+
+<section class="section process" id="process" aria-labelledby="process-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="display h2" id="process-title" set:html={phrase(p.title, lang)} />
+      <p class="lead">{p.sub}</p>
+    </div>
+
+    <div class="flow__wrap" data-flow style={`--total: ${total}`}>
+      <span class="flow__line" aria-hidden="true"><span class="flow__pulse"></span></span>
+      <ol class="flow__phases">
+        {
+          phases.map((ph) => (
+            <li class="phase" style={`--n: ${ph.steps.length}`}>
+              <span class="phase__name">{ph.name}</span>
+              <ol class="phase__steps">
+                {ph.steps.map((s) => (
+                  <li class="flow__step">
+                    <span class="flow__node" aria-hidden="true" />
+                    <span class="mono flow__n">{s.no}</span>
+                    <h3 class="flow__name">{s.title}</h3>
+                    <p class="flow__text">{s.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process {
+    background:
+      radial-gradient(60% 50% at 10% 100%, rgba(92, 225, 230, 0.05), transparent 70%),
+      var(--ink-1);
+  }
+
+  .flow__wrap {
+    position: relative;
+  }
+
+  .flow__phases {
+    display: grid;
+    grid-template-columns: repeat(var(--total), minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .phase {
+    grid-column: span var(--n);
+  }
+
+  .phase__name {
+    display: flex;
+    align-items: flex-end;
+    height: 44px;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--line-2);
+    font-size: 14px;
+    color: var(--fg-3);
+  }
+
+  .phase__steps {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .flow__line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 68px;
+    height: 1px;
+    background: var(--line);
+    overflow: hidden;
+  }
+
+  .flow__pulse {
+    position: absolute;
+    top: -3px;
+    left: 0;
+    width: 80px;
+    height: 7px;
+    border-radius: 7px;
+    background: radial-gradient(closest-side, var(--accent), transparent);
+    animation: flowX 6.5s linear infinite;
+  }
+
+  .flow__step {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding-top: 28px;
+  }
+
+  .flow__node {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    background: var(--ink-1);
+  }
+
+  .flow__n {
+    color: var(--fg-3);
+  }
+
+  .flow__name {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .flow__text {
+    color: var(--fg-2);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  @keyframes flowX {
+    from {
+      transform: translateX(-80px);
+    }
+    to {
+      transform: translateX(var(--track-w, 1200px));
+    }
+  }
+
+  @keyframes flowY {
+    from {
+      transform: translateY(-80px);
+    }
+    to {
+      transform: translateY(var(--track-h, 560px));
+    }
+  }
+
+  @media (max-width: 960px) {
+    .flow__wrap {
+      padding-left: 32px;
+    }
+
+    .flow__phases {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .phase {
+      grid-column: auto;
+    }
+
+    .phase__name {
+      height: auto;
+      padding: 0;
+      margin: 0 0 14px;
+      border: 0;
+      font-size: 13px;
+    }
+
+    .phase__steps {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .flow__line {
+      left: 6px;
+      right: auto;
+      top: 6px;
+      bottom: 6px;
+      width: 1px;
+      height: auto;
+    }
+
+    .flow__pulse {
+      top: 0;
+      left: -3px;
+      width: 7px;
+      height: 80px;
+      animation-name: flowY;
+    }
+
+    .flow__step {
+      grid-template-columns: 36px minmax(0, 1fr);
+      column-gap: 0;
+      row-gap: 6px;
+      padding: 0 0 26px;
+    }
+
+    .flow__n {
+      grid-row: 1 / span 2;
+      padding-top: 4px;
+    }
+
+    .flow__name,
+    .flow__text {
+      grid-column: 2;
+    }
+
+    .flow__node {
+      left: -32px;
+      top: 6px;
+    }
+  }
+</style>
+
+<script>
+  // 让流动的光点按轨道实际长度跑完全程
+  const wrap = document.querySelector<HTMLElement>('[data-flow]');
+  if (wrap) {
+    const set = () => {
+      wrap.style.setProperty('--track-w', `${wrap.clientWidth + 80}px`);
+      wrap.style.setProperty('--track-h', `${wrap.clientHeight + 80}px`);
+    };
+    new ResizeObserver(set).observe(wrap);
+    set();
+  }
+</script>

@@ -1,0 +1,37 @@
+---
+import Article from '../../../layouts/Article.astro';
+---
+
+<Article lang="en" slug="rubrics">
+  <p class="lede">
+    As reinforcement learning grows in importance, models no longer just imitate reference answers. They learn from grading
+    signals: behaviour that scores well is reinforced, behaviour that scores badly is suppressed.
+  </p>
+  <p>Which means that if the grading is written badly, models learn to game it.</p>
+
+  <h2>Five principles of a good rubric</h2>
+  <ol>
+    <li><strong>One check, one judgment.</strong> Requirements that can be scored separately are written separately, not packed into one line.</li>
+    <li><strong>State the target and the tolerance.</strong> Amounts, ratios and dates get explicit values and allowed error — never “roughly right”.</li>
+    <li><strong>Don’t penalise the same mistake twice.</strong> Agree in advance how knock-on effects of one root error are scored.</li>
+    <li><strong>Accept valid equivalents.</strong> An alternative that works in practice should score; don’t reward only one way of writing it.</li>
+    <li><strong>If a program can check it, don’t rely on a person.</strong> Numbers, files and system state go to the verifier first; judgment calls go to people or model reviewers.</li>
+  </ol>
+
+  <h2>Test the rubric before you train on it</h2>
+  <p>
+    Rubrics need testing too. Two common methods: deliberately break key numbers in the reference answer and see whether the rubric
+    catches it; and let strong models run the task several times to see whether scores separate good results from bad. A rubric that
+    can’t tell them apart gets rewritten.
+  </p>
+
+  <h2>Common traps</h2>
+  <ul>
+    <li>The rubric leaks the answer while the brief doesn’t give enough information;</li>
+    <li>The rules that decide the answer live only on the grading side, where the solver can never see them;</li>
+    <li>Rewarding tidy formatting instead of correct content.</li>
+  </ul>
+
+  <h2>Closing thought</h2>
+  <p>A reference answer tells a model what is right. A rubric tells it what doing well means — and that is what shapes the model it becomes.</p>
+</Article>

@@ -8,18 +8,37 @@ import '@fontsource/noto-serif-sc/500.css';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { getDict, htmlLangOf, pagePath, type Lang, type Page } from '../i18n';
+import { getDict, htmlLangOf, otherLang, pagePath, type Lang, type Page } from '../i18n';
 import { site } from '../site.config';
 
 interface Props {
   lang: Lang;
   page: Page;
+  /** 覆盖默认标题 / 描述（文章页用） */
+  title?: string;
+  description?: string;
+  /** 另一种语言的对应页面地址（文章页用） */
+  alt?: string;
 }
 
-const { lang, page } = Astro.props;
+const { lang, page, title: titleProp, description: descProp, alt } = Astro.props;
 const t = getDict(lang);
-const title = page === 'join' ? t.meta.joinTitle : page === 'notfound' ? t.meta.notFoundTitle : t.meta.title;
-const description = page === 'join' ? t.meta.joinDescription : t.meta.description;
+const defaultTitle =
+  page === 'join'
+    ? t.meta.joinTitle
+    : page === 'insights'
+      ? t.meta.insightsTitle
+      : page === 'notfound'
+        ? t.meta.notFoundTitle
+        : t.meta.title;
+const defaultDescription =
+  page === 'join' ? t.meta.joinDescription : page === 'insights' ? t.meta.insightsDescription : t.meta.description;
+const title = titleProp ?? defaultTitle;
+const description = descProp ?? defaultDescription;
+const selfPath = Astro.url.pathname;
+const otherPath = alt ?? pagePath(otherLang(lang), page);
+const zhHref = lang === 'zh' ? selfPath : otherPath;
+const enHref = lang === 'en' ? selfPath : otherPath;
 const abs = (p: string) => (site.url ? new URL(p, site.url).href : p);
 ---
 
@@ -38,9 +57,9 @@ const abs = (p: string) => (site.url ? new URL(p, site.url).href : p);
         <meta name="robots" content="noindex" />
       ) : (
         <>
-          <link rel="alternate" hreflang="zh-CN" href={abs(pagePath('zh', page))} />
-          <link rel="alternate" hreflang="en" href={abs(pagePath('en', page))} />
-          {site.url && <link rel="canonical" href={abs(pagePath(lang, page))} />}
+          <link rel="alternate" hreflang="zh-CN" href={abs(zhHref)} />
+          <link rel="alternate" hreflang="en" href={abs(enHref)} />
+          {site.url && <link rel="canonical" href={abs(selfPath)} />}
         </>
       )
     }
@@ -60,11 +79,11 @@ const abs = (p: string) => (site.url ? new URL(p, site.url).href : p);
   </head>
   <body>
     <a class="skip" href="#main">{t.a11y.skip}</a>
-    <Nav lang={lang} page={page} />
+    <Nav lang={lang} page={page} alt={otherPath} />
     <main id="main">
       <slot />
     </main>
-    <Footer lang={lang} page={page} />
+    <Footer lang={lang} page={page} alt={otherPath} />
     <script>
       import '../scripts/motion.ts';
     </script>

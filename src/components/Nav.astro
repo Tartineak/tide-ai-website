@@ -1,10 +1,12 @@
 ---
 import Logo from './Logo.astro';
-import { getDict, homePath, joinPath, otherLang, pagePath, htmlLangOf, contactHref, type Lang, type Page } from '../i18n';
+import { getDict, homePath, joinPath, insightsPath, otherLang, pagePath, htmlLangOf, contactHref, type Lang, type Page } from '../i18n';
 
 interface Props {
   lang: Lang;
   page: Page;
+  /** 另一种语言的对应页面 */
+  alt?: string;
 }
 
 const { lang, page } = Astro.props;
@@ -15,12 +17,13 @@ const links = [
   { href: anchor('services'), label: t.nav.services, current: false },
   { href: anchor('case'), label: t.nav.case, current: false },
   { href: anchor('technology'), label: t.nav.technology, current: false },
-  { href: anchor('vision'), label: t.nav.vision, current: false },
+  { href: anchor('process'), label: t.nav.process, current: false },
+  { href: insightsPath(lang), label: t.nav.insights, current: page === 'insights' },
   { href: joinPath(lang), label: t.nav.join, current: page === 'join' },
 ];
 const contact = contactHref(lang, page);
 const alt = otherLang(lang);
-const altHref = pagePath(alt, page);
+const altHref = Astro.props.alt ?? pagePath(alt, page);
 ---
 
 <header class="nav" data-nav>

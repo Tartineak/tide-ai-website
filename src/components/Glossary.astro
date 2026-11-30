@@ -1,0 +1,63 @@
+---
+// 名词小词典：给第一次接触 AI 数据的人
+import { getDict, type Lang } from '../i18n';
+import { phrase } from '../lib/phrase';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ins = getDict(lang).insights;
+---
+
+<section class="section glossary" id="glossary" aria-labelledby="glossary-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="display h2" id="glossary-title" set:html={phrase(ins.glossaryTitle, lang)} />
+      <p class="lead">{ins.glossarySub}</p>
+    </div>
+    <dl class="gl">
+      {
+        ins.glossary.map((g) => (
+          <div class="gl__item">
+            <dt class="display">{g.term}</dt>
+            <dd>{g.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .gl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(32px, 5vw, 88px);
+    border-top: 1px solid var(--line-2);
+  }
+
+  .gl__item {
+    display: grid;
+    gap: 8px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .gl__item dt {
+    font-size: clamp(20px, 1.7vw, 24px);
+    line-height: 1.3;
+  }
+
+  .gl__item dd {
+    color: var(--fg-2);
+    font-size: 15px;
+  }
+
+  @media (max-width: 760px) {
+    .gl {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

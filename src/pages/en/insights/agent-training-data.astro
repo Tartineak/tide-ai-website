@@ -1,0 +1,43 @@
+---
+import Article from '../../../layouts/Article.astro';
+---
+
+<Article lang="en" slug="agent-training-data">
+  <p class="lede">
+    Over the past two years, models have raced ahead on exam-style benchmarks. Yet put them into real work and they still make
+    “silly” mistakes: missing a correction email, using the wrong metric definition, or forgetting at step twenty a constraint
+    set at step three.
+  </p>
+  <p>The problem usually isn’t that the model isn’t smart enough. It’s that the place it practises is too clean.</p>
+
+  <h2>What real work looks like</h2>
+  <p>Compared with a single question and answer, real work differs in three clear ways:</p>
+  <ul>
+    <li><strong>Information is scattered.</strong> What you need lives in emails, spreadsheets, scans and systems, mixed with outdated and irrelevant material.</li>
+    <li><strong>The path is long.</strong> A task takes dozens of steps — querying, calculating, checking, editing — and a small early error carries all the way through.</li>
+    <li><strong>The result must be delivered.</strong> The output is a usable file or a system left in the right state, not just a reply.</li>
+  </ul>
+
+  <h2>The four parts of agent data</h2>
+  <p>To teach a model to work in that setting, one piece of training data needs at least four things:</p>
+  <ol>
+    <li><strong>Environment:</strong> a runnable, resettable workspace with files, databases, APIs or web pages the model can actually search and change.</li>
+    <li><strong>Task:</strong> a clear role, context, goal, constraints and deliverable — like a real work assignment.</li>
+    <li><strong>Grading:</strong> a rubric of independently judgeable checks, plus a verifier that checks results automatically.</li>
+    <li><strong>Trajectory:</strong> the full record of how a person or model did the task — what they saw, what they did, and why.</li>
+  </ol>
+
+  <h2>What makes a good task</h2>
+  <p>
+    When we design tasks we keep checking a few things: Are the role and trigger clear? Is all the needed information provided? Does
+    the task require combining several sources? Can the result be checked objectively? Does the difficulty come from the task
+    itself, rather than hidden conditions or a vague brief?
+  </p>
+  <p>
+    That last one matters most. If a model scores low because the environment broke, the brief was unclear or the grading was off,
+    what it learns isn’t skill — it’s noise.
+  </p>
+
+  <h2>Closing thought</h2>
+  <p>A model’s ceiling depends more and more on what it has practised. What Tide AI does is bring real workplaces, one at a time, into the training ground.</p>
+</Article>

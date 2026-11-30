@@ -1,0 +1,105 @@
+---
+// 观点文章列表（首页和观点页共用）
+import Arrow from './Arrow.astro';
+import { getDict, articlePath, type Lang } from '../i18n';
+import { phrase } from '../lib/phrase';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ins = getDict(lang).insights;
+---
+
+<ul class="ins">
+  {
+    ins.articles.map((a) => (
+      <li>
+        <a class="ins__link" href={articlePath(lang, a.slug)}>
+          <span class="mono ins__meta">
+            {a.date} · {ins.read.replace('{n}', String(a.minutes))}
+          </span>
+          <span class="display ins__title" set:html={phrase(a.title, lang)} />
+          <span class="ins__sum">{a.summary}</span>
+          <span class="ins__go" aria-hidden="true">
+            <Arrow />
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .ins {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 32px);
+  }
+
+  .ins__link {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 14px;
+    height: 100%;
+    padding-top: 22px;
+    border-top: 1px solid var(--line-2);
+    transition: border-color 0.3s ease;
+  }
+
+  .ins__link:hover {
+    border-top-color: var(--accent);
+  }
+
+  .ins__meta {
+    color: var(--fg-3);
+  }
+
+  .ins__title {
+    font-size: clamp(22px, 2vw, 30px);
+    line-height: 1.25;
+    transition: color 0.3s ease;
+  }
+
+  .ins__link:hover .ins__title {
+    color: var(--accent);
+  }
+
+  .ins__sum {
+    color: var(--fg-2);
+    font-size: 15px;
+  }
+
+  .ins__go {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    color: var(--fg-2);
+    transition:
+      transform 0.35s var(--ease),
+      color 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .ins__link:hover .ins__go {
+    transform: translateX(4px);
+    color: var(--fg);
+    border-color: var(--fg-2);
+  }
+
+  @media (max-width: 900px) {
+    .ins {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .ins__link {
+      padding-bottom: 22px;
+    }
+  }
+</style>

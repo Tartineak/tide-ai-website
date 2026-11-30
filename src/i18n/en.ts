@@ -9,8 +9,10 @@ const en: Dict = {
       'Tide AI is a Shenzhen-based AI data company producing agent trajectories and task environments, 3D modeling data, multilingual corpora and post-training data for model and agent teams.',
     joinTitle: 'Join Tide AI · Contributors wanted',
     joinDescription:
-      'Tide AI is recruiting agent trajectory contributors and 3D modelers: remote, paid per task, never any fees.',
+      'Tide AI is recruiting contributors for agent trajectories, 3D modeling, language data and post-training data: remote, paid per task, never any fees.',
     notFoundTitle: 'Page not found · Tide AI',
+    insightsTitle: 'Insights · Tide AI',
+    insightsDescription: 'Field notes from Tide AI on agents, post-training and data quality — plus a short glossary of AI data terms.',
   },
   a11y: {
     skip: 'Skip to content',
@@ -25,6 +27,8 @@ const en: Dict = {
     services: 'Services',
     case: 'Case',
     technology: 'Technology',
+    process: 'How we work',
+    insights: 'Insights',
     vision: 'Vision',
     join: 'Join',
     contact: 'Contact',
@@ -38,7 +42,7 @@ const en: Dict = {
 
   hero: {
     title: ['The tide of AI', 'is moved by <em>data</em>.'],
-    sub: 'Tide AI produces training data for model and agent teams: agent trajectories and task environments, 3D modeling, multilingual corpora and post-training data. Our clients include leading Chinese internet companies.',
+    sub: 'Tide AI produces training data for model and agent teams: agent trajectories and task environments, 3D modeling, multilingual corpora and post-training data. Our clients include leading Chinese internet companies and several frontier model labs.',
     primary: 'Discuss a data project',
     secondary: 'Become a contributor',
     city: 'Shenzhen · 深圳',
@@ -52,9 +56,37 @@ const en: Dict = {
       'Data isn’t valuable for its row count, but for what a model can learn from it. So we deliver tasks with full context, answers a program can verify, and trajectories that record every step.',
     facts: [
       { k: 'Service lines', v: '4' },
-      { k: 'Clients', v: 'Leading internet companies' },
+      { k: 'Clients', v: 'Big tech · frontier labs' },
       { k: 'R&D', v: 'In-house agents' },
       { k: 'HQ', v: 'Shenzhen' },
+    ],
+  },
+
+  shift: {
+    title: 'In the age of agents, training data has changed.',
+    sub: 'Models already answer questions well. The next step is getting real work done — and that takes a different kind of data.',
+    before: 'Before',
+    after: 'Now',
+    so: 'So',
+    items: [
+      {
+        name: 'From answering to acting',
+        before: 'Single-turn question–answer pairs',
+        after: 'Searching, using tools and editing files inside an environment — dozens of steps per task',
+        so: 'Runnable environments and full action trajectories',
+      },
+      {
+        name: 'From labeling to building',
+        before: 'Tagging data that already exists',
+        after: 'Building a realistic workplace first: files, databases, systems and rules',
+        so: 'Data production becomes environment engineering',
+      },
+      {
+        name: 'From looks-right to verifiable',
+        before: 'People judging quality by eye',
+        after: 'Reinforcement learning needs signals that decide right and wrong automatically',
+        so: 'Every task ships with a rubric and a verifier',
+      },
     ],
   },
 
@@ -165,29 +197,157 @@ const en: Dict = {
       { k: 'model', title: 'Model in the loop', text: 'Before delivery, strong models run each task repeatedly to calibrate difficulty and confirm the grading separates right from wrong.' },
       { k: 'prog', title: 'Programmatic production', text: 'Scripts and in-house agents assist production and self-checks, so human time goes where judgment is needed.' },
     ],
-    flowTitle: 'Delivery',
+  },
+
+  industries: {
+    title: 'From the shop floor to the lab: tasks built on real jobs.',
+    sub: 'Agent tasks and post-training data come from real work. Here are some common scenarios — each can be tailored to your needs.',
+    items: [
+      { name: 'Retail & e-commerce', tasks: ['Store weekly reports', 'Promotion reviews', 'Assortment & replenishment'] },
+      { name: 'Finance & research', tasks: ['Earnings breakdowns', 'Trade reconciliation', 'Credit file checks'] },
+      { name: 'Software & internet', tasks: ['Bug fixes', 'Writing tests', 'Incident triage'] },
+      { name: 'Manufacturing & supply chain', tasks: ['Supplier comparison', 'Stock counts', 'Production scheduling'] },
+      { name: 'Logistics & warehousing', tasks: ['Capacity planning', 'Exception handling', 'Storage cost analysis'] },
+      { name: 'Healthcare & pharma', tasks: ['Clinical document prep', 'Lab data checks', 'Expiry management'] },
+      { name: 'Energy & utilities', tasks: ['Consumption analysis', 'Maintenance scheduling', 'Project budgets'] },
+      { name: 'Construction & real estate', tasks: ['Quantity take-offs', 'Schedules', 'Change orders'] },
+      { name: 'Legal & accounting', tasks: ['Clause comparison', 'Voucher checks', 'Filing preparation'] },
+      { name: 'HR & administration', tasks: ['Résumé screening', 'Shift rosters', 'Expense review'] },
+      { name: 'Marketing & content', tasks: ['Campaign reviews', 'Content planning', 'Creative testing'] },
+      { name: 'Education & research', tasks: ['Course materials', 'Literature reviews', 'Experiment data'] },
+    ],
+  },
+
+  process: {
+    title: 'How we work: samples first, then scale.',
+    sub: 'For a first project we suggest starting with a small sample set. Once both sides are happy with quality and spec, we move to production.',
     phases: [
-      { name: 'Prepare', steps: ['Scoping', 'Spec & samples'] },
-      { name: 'Produce', steps: ['Expert production', 'Automated checks'] },
-      { name: 'Verify & deliver', steps: ['Model trial runs', 'Human spot checks', 'Acceptance'] },
+      {
+        name: 'Prepare',
+        steps: [
+          { title: 'Scoping', text: 'Agree on how the data will be used, the scenarios, volume and acceptance criteria. Sign an NDA first if you need one.' },
+          { title: 'Samples', text: 'We produce a small sample set so both sides align on quality and spec before a formal quote.' },
+        ],
+      },
+      {
+        name: 'Produce',
+        steps: [
+          { title: 'Production', text: 'Industry experts produce to spec, scripts check automatically, and you get regular progress updates.' },
+          { title: 'Quality gates', text: 'Strong models trial-run tasks to calibrate difficulty; people spot-check a share; anything below bar is reworked.' },
+        ],
+      },
+      {
+        name: 'Deliver',
+        steps: [{ title: 'Acceptance', text: 'Batches arrive in the agreed format with a self-check report; if acceptance finds problems, we fix them.' }],
+      },
+    ],
+  },
+
+  quality: {
+    title: 'Delivered at scale. Every item holds up to checking.',
+    sub: 'At volume, “good enough” creeps in fastest. So we split quality into five gates, each with a clear standard and a record.',
+    layers: [
+      { title: 'Spec first', text: 'Specs and positive/negative examples are written before work starts, and samples are aligned with the client — standards never travel by word of mouth.' },
+      { title: 'Checks while producing', text: 'Production tools check format and logic as work is created, so problems are stopped at the source instead of at the end.' },
+      { title: 'Full automated checks', text: 'Before delivery, every single item runs through automated checks: format, readability, key-number recalculation and spec counts.' },
+      { title: 'Model trial runs', text: 'Strong models run tasks repeatedly; tasks that miss the difficulty target, or whose grading can’t tell right from wrong, are sent back.' },
+      { title: 'Human review, closed loop', text: 'Senior reviewers spot-check a share; issues are traced back to the step and the spec, fixed, and only then delivered.' },
+    ],
+  },
+
+  insights: {
+    title: 'Insights from the data front line.',
+    sub: 'Field notes on agents, post-training and data quality.',
+    all: 'All insights',
+    read: '{n} min read',
+    back: 'Back to insights',
+    pageTitle: 'Insights',
+    pageSub: 'Field notes on agents, post-training and data quality — plus a short glossary for newcomers.',
+    ctaTitle: 'Want to talk about your data?',
+    cta: 'Contact us',
+    articles: [
+      {
+        slug: 'agent-training-data',
+        date: '2026-11',
+        minutes: 4,
+        title: 'From answering to doing: the training data agents need',
+        summary: 'Models race ahead on exam-style benchmarks, then stumble in real work. The problem usually isn’t intelligence — it’s that the place they practise is too clean.',
+      },
+      {
+        slug: 'rubrics',
+        date: '2026-11',
+        minutes: 3,
+        title: 'Rubrics matter more than reference answers',
+        summary: 'With reinforcement learning, models learn from grading signals. Write the grading badly and models learn to game it. Five principles we work by.',
+      },
+      {
+        slug: '3d-process-data',
+        date: '2026-11',
+        minutes: 3,
+        title: 'Process data in 3D modeling: teaching models to think like modelers',
+        summary: 'A finished model file tells you the result, not how it was made. For AI modeling, the process is exactly what matters.',
+      },
+    ],
+    glossaryTitle: 'Glossary',
+    glossarySub: 'New to AI data? These terms come up a lot.',
+    glossary: [
+      { term: 'Agent', text: 'An AI program that plans steps, uses tools and finishes tasks — not just answers questions.' },
+      { term: 'Environment', text: 'The workspace an agent can see and act in while doing a task: files, databases, web pages, software.' },
+      { term: 'Trajectory', text: 'The full record of how a task was done: what was seen, what was done, and what happened, step by step.' },
+      { term: 'Rubric', text: 'A set of checks that decide how well a task was done, each one judgeable on its own.' },
+      { term: 'Verifier', text: 'A script that checks results automatically — steadier and more repeatable than human judgment.' },
+      { term: 'Post-training', text: 'Training after pre-training, with targeted data that teaches a model to follow instructions, match preferences and build specific skills.' },
+      { term: 'SFT (supervised fine-tuning)', text: 'Showing a model high-quality demonstrations so it learns how to answer and how to act.' },
+      { term: 'Preference data', text: 'Comparisons or rankings of several answers to the same prompt, telling the model which is better.' },
+      { term: 'Reinforcement learning (RL)', text: 'Letting a model try again and again in an environment, adjusting its behaviour from grading signals.' },
+      { term: 'Base mesh', text: 'In 3D modeling, the starting model with shape and proportion only — no materials or detail yet.' },
+    ],
+  },
+
+  clientFaq: {
+    title: 'Before we work together.',
+    items: [
+      {
+        q: 'How is pricing set?',
+        a: 'By data type and complexity: simple data per item or per piece, agent work per task package or per environment. We produce samples first, then give a formal quote.',
+      },
+      { q: 'How long does delivery take?', a: 'It depends on volume and complexity. Once samples are agreed we share a schedule; production ships in batches with regular updates.' },
+      { q: 'Can we start small?', a: 'Yes. We suggest confirming quality and spec with a small sample set, then scaling up.' },
+      { q: 'Can you deliver in our format and to our spec?', a: 'Yes. We deliver to your data format, grading spec and runtime framework — and can help define them if you don’t have one yet.' },
+      { q: 'How is confidentiality handled?', a: 'We can sign an NDA first. Rights to the delivered data belong to the client; specific confidentiality and data-security terms are set in the contract.' },
+      { q: 'Can you build new scenarios or task types?', a: 'Yes. We first agree on the scenario, difficulty and grading with you, then validate with samples.' },
     ],
   },
 
   vision: {
     big: 'All in <em>AI</em>.',
     bigPlain: 'All in AI.',
-    body: 'Tide AI started in Shenzhen. We believe every rising tide in AI is pushed by better data. Today we produce training data for leading teams; next, we’ll turn that experience into agents of our own.',
+    storyTitle: 'Our story',
+    story: [
+      {
+        title: 'Where it began',
+        text: 'Building agents ourselves, we kept seeing the same thing: models answer well but often fail at real work. What they lack isn’t more text — it’s the actual workplace: scattered material, the tools to use, unspoken constraints, and a result that has to be delivered.',
+      },
+      {
+        title: 'Today',
+        text: 'So we started bringing real work into the training ground. Today Tide AI produces training data for leading Chinese internet companies and several frontier model labs — from runnable agent environments to 3D modeling process data, multilingual speech and post-training data — feeding our clients’ training and evaluation pipelines.',
+      },
+      {
+        title: 'What’s next',
+        text: 'In early 2027 the company will be formally incorporated in Shenzhen. We’ll keep growing our network of experts and contributors, and turn what we’ve learned about data and environments into agent products of our own. We believe every rising tide in AI is pushed by better data.',
+      },
+    ],
     roadmap: [
-      { when: '2026', title: 'Start', text: 'The team forms in Shenzhen and takes on data projects for leading internet companies.' },
+      { when: '2026', title: 'Start', text: 'The team forms in Shenzhen and takes on data projects for leading internet companies and frontier model labs.' },
       { when: 'Early 2027', title: 'Incorporation', text: 'The company is formally registered; we grow our network of experts and contributors.' },
       { when: 'Next', title: 'Agents', text: 'Building on our data and environments, we develop agent products of our own.' },
     ],
   },
 
   joinTeaser: {
-    title: 'Now recruiting agent trajectory contributors and 3D modelers.',
+    title: 'Now recruiting contributors in four directions.',
     body: 'Remote, paid per task. We never charge you anything.',
-    roles: ['Agent trajectory contributor', '3D modeler'],
+    roles: ['Agent trajectory contributor', '3D modeler', 'Language data contributor', 'Post-training expert'],
     cta: 'See roles and apply',
   },
 
@@ -211,12 +371,12 @@ const en: Dict = {
 
   join: {
     title: ['Turn your expertise', 'into <em>training data</em>.'],
-    sub: 'We’re looking for agent trajectory contributors and 3D modelers. Remote and paid per task — and your first task is a real one.',
+    sub: 'We’re looking for contributors in agent trajectories, 3D modeling, language data and post-training data. Remote and paid per task — and your first task is a real one.',
     primary: 'Fill in the application',
     primaryPending: 'Application opens soon',
     secondary: 'Contact us first',
     promise: 'We will never charge you a deposit, training fee, membership fee or any other fee.',
-    rolesTitle: 'Two directions, paid per task.',
+    rolesTitle: 'Four directions, paid per task.',
     roles: [
       {
         name: 'Agent trajectory contributor',
@@ -238,6 +398,26 @@ const en: Dict = {
           'Delivers reliably on the agreed schedule',
         ],
       },
+      {
+        name: 'Language data contributor',
+        pay: 'Paid per task',
+        text: 'Record read-aloud or conversational speech to spec, or transcribe recordings word for word. Dialect and foreign-language speakers are especially welcome.',
+        reqs: [
+          'Clear standard Mandarin, or fluent in a dialect or foreign language',
+          'A reasonably quiet place to record',
+          'Careful enough to transcribe word for word, to spec',
+        ],
+      },
+      {
+        name: 'Post-training expert',
+        pay: 'Paid per task',
+        text: 'Use your expertise to write model demonstrations, compare answers, and design grading rubrics.',
+        reqs: [
+          'A degree, or solid depth in a field such as medicine, law, finance, science or engineering',
+          'Clear, rigorous writing',
+          'Able to read English technical material is a plus',
+        ],
+      },
     ],
     stepsTitle: 'From application to payment, in four steps.',
     steps: [
@@ -253,7 +433,10 @@ const en: Dict = {
         q: 'How am I paid?',
         a: 'Per task or per piece, after the work is accepted. Rates and payment cycles follow each project’s terms; tasks that don’t pass review aren’t paid.',
       },
-      { q: 'What equipment do I need?', a: 'A computer that runs office or modeling software smoothly, and a stable connection. Some projects require a specific plugin.' },
+      {
+        q: 'What equipment do I need?',
+        a: 'Usually a computer that runs office or modeling software smoothly and a stable connection; for language data and similar tasks, each project states its own requirements. Some projects need a specific plugin.',
+      },
       {
         q: 'Will I ever be charged a fee?',
         a: 'Never. Tide AI does not charge contributors for anything. If someone asks you to pay in Tide AI’s name, contact us to verify.',
