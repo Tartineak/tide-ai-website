@@ -2,8 +2,9 @@
 // 语言采集：一段正在录制的声波 + 分语种的转写行。
 interface Props {
   t: { langs: string[]; lines: { t: string; lang: string; text: string }[] };
+  sample: string;
 }
-const { t } = Astro.props;
+const { t, sample } = Astro.props;
 const bars = Array.from({ length: 64 }, (_, i) => {
   const h = 0.16 + Math.abs(Math.sin(i * 0.47) * Math.cos(i * 0.19 + 0.6)) * 0.84;
   return { h: h.toFixed(3), d: (((i * 37) % 100) / 100).toFixed(2) };
@@ -13,7 +14,7 @@ const n = t.langs.length;
 
 <div class="sv" style={`--langs: ${n}`}>
   <div class="sv__top mono">
-    <span class="sv__rec"><i aria-hidden="true"></i>REC</span>
+    <span class="sv__left"><span class="sv__rec"><i aria-hidden="true"></i>REC</span><span class="sample-tag">{sample}</span></span>
     <span class="sv__langs">
       {t.langs.map((l, i) => <b style={`--i: ${i}`}>{l}</b>)}
     </span>
@@ -56,6 +57,12 @@ const n = t.langs.length;
     justify-content: space-between;
     gap: 12px;
     color: var(--fg-3);
+  }
+
+  .sv__left {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
   }
 
   .sv__rec {

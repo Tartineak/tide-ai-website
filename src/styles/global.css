@@ -55,6 +55,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   background: var(--ink-1);
+  scrollbar-color: #2a3b45 var(--ink-0);
 }
 
 body {
@@ -169,6 +170,21 @@ html:lang(zh-CN) .display em {
   font-style: normal;
 }
 
+/* headings: balanced lines; Chinese words never split across lines (see src/lib/phrase.ts) */
+h1.display,
+h2.display,
+h3.display {
+  text-wrap: balance;
+}
+
+p.display {
+  text-wrap: pretty;
+}
+
+.ph {
+  white-space: nowrap;
+}
+
 .h2 {
   font-size: clamp(38px, 5.4vw, 80px);
 }
@@ -191,26 +207,21 @@ html:lang(zh-CN) .h3 {
   color: var(--fg-2);
 }
 
+/* monospace only for data, code and measurements */
 .mono {
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1.5;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
 }
 
-.label {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
+/* small secondary label in the body face */
+.caption {
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--fg-3);
-}
-
-.label::before {
-  content: '';
-  width: 24px;
-  height: 1px;
-  background: currentColor;
 }
 
 /* ---------- layout ---------- */
@@ -313,13 +324,23 @@ html:lang(zh-CN) .h3 {
 }
 
 .tags li {
-  padding: 6px 12px;
+  padding: 5px 12px;
   border: 1px solid var(--line-2);
   border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.03em;
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--fg-2);
+}
+
+/* marks an illustrative panel as an example, not real client data */
+.sample-tag {
+  flex: none;
+  padding: 2px 9px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--fg-3);
 }
 
 .sr-only {

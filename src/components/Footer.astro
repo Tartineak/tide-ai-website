@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import MotionToggle from './MotionToggle.astro';
-import { getDict, homePath, joinPath, otherLang, pagePath, htmlLangOf, type Lang, type Page } from '../i18n';
+import { getDict, homePath, joinPath, otherLang, pagePath, htmlLangOf, contactHref, type Lang, type Page } from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -19,7 +19,7 @@ const links = [
   { href: anchor('technology'), label: t.nav.technology },
   { href: anchor('vision'), label: t.nav.vision },
   { href: joinPath(lang), label: t.nav.join },
-  { href: '#contact', label: t.nav.contact },
+  { href: contactHref(lang, page), label: t.nav.contact },
 ];
 ---
 
@@ -30,16 +30,21 @@ const links = [
         <Logo size={34} />
         <p class="footer__tagline">{t.footer.tagline}</p>
       </div>
-      <nav class="footer__nav" aria-label={t.a11y.mainNav}>
-        {links.map((l) => <a class="link-line" href={l.href}>{l.label}</a>)}
+      <nav class="footer__nav" aria-label={t.a11y.footerNav}>
+        {links.map((l) => <a href={l.href}><span class="link-line">{l.label}</span></a>)}
       </nav>
     </div>
-    <div class="footer__bottom mono">
+    <div class="footer__bottom">
       <span>{t.footer.rights} · {t.footer.city}</span>
       <div class="footer__tools">
         <a href={pagePath(alt, page)} hreflang={htmlLangOf(alt)} lang={htmlLangOf(alt)}>{t.nav.langLabel}</a>
         <MotionToggle pause={t.motion.pause} play={t.motion.play} />
-        <a href="#main">{t.footer.top} ↑</a>
+        <a href="#main" class="footer__top-link">
+          {t.footer.top}
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 13V3M4 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
       </div>
     </div>
   </div>
@@ -72,19 +77,26 @@ const links = [
   .footer__nav {
     display: grid;
     grid-template-columns: repeat(3, auto);
-    gap: 6px 48px;
+    gap: 0 40px;
     align-content: start;
   }
 
   .footer__nav a {
+    display: inline-flex;
+    align-items: center;
     justify-self: start;
-    padding: 8px 0;
+    min-width: 44px;
+    min-height: 44px;
     color: var(--fg-2);
     transition: color 0.25s ease;
   }
 
   .footer__nav a:hover {
     color: var(--fg);
+  }
+
+  .footer__nav a:hover .link-line {
+    background-size: 100% 1px;
   }
 
   .footer__bottom {
@@ -96,7 +108,7 @@ const links = [
     padding-top: 16px;
     border-top: 1px solid var(--line);
     color: var(--fg-3);
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .footer__tools {
@@ -109,6 +121,7 @@ const links = [
   .footer__tools a {
     display: inline-flex;
     align-items: center;
+    gap: 6px;
     min-height: 44px;
     color: var(--fg-2);
     transition: color 0.25s ease;

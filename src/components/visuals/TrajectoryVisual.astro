@@ -8,14 +8,16 @@ interface Props {
     meta: string;
     steps: { type: string; text: string }[];
   };
+  sample: string;
 }
-const { t } = Astro.props;
+const { t, sample } = Astro.props;
 ---
 
 <div class="traj" data-seq data-interval="850" data-hold="2800">
   <div class="traj__bar">
     <span class="traj__dots" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="mono traj__title">{t.title}</span>
+    <span class="sample-tag">{sample}</span>
     <span class="mono traj__status"><i aria-hidden="true"></i>{t.status}</span>
   </div>
   <ol class="traj__log">
@@ -122,7 +124,7 @@ const { t } = Astro.props;
   }
 
   .traj__type {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .traj__text {
@@ -177,7 +179,7 @@ const { t } = Astro.props;
     padding: 12px 18px;
     border-top: 1px solid var(--line);
     color: var(--fg-3);
-    font-size: 11px;
+    font-size: 12px;
     text-transform: none;
   }
 

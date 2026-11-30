@@ -7,7 +7,7 @@ interface Props {
 const { pause, play } = Astro.props;
 ---
 
-<button class="motion-btn mono" type="button" data-motion-toggle data-label-pause={pause} data-label-play={play}>
+<button class="motion-btn" type="button" data-motion-toggle data-label-pause={pause} data-label-play={play}>
   <span class="motion-btn__icon" aria-hidden="true"></span>
   <span data-motion-label>{pause}</span>
 </button>
@@ -20,7 +20,7 @@ const { pause, play } = Astro.props;
     min-height: 44px;
     padding: 0 2px;
     color: var(--fg-2);
-    font-size: 11px;
+    font-size: 13px;
     transition: color 0.25s ease;
   }
 

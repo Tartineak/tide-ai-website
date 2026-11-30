@@ -112,6 +112,31 @@ document.addEventListener('click', (e) => {
   target.focus({ preventScroll: true });
 });
 
+/* ---------------- nav: mark the section in view ---------------- */
+const spyLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-spy]'));
+if (spyLinks.length && 'IntersectionObserver' in window) {
+  const byId = new Map(spyLinks.map((a) => [a.dataset.spy ?? '', a]));
+  const spy = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        const link = byId.get((e.target as HTMLElement).id);
+        if (!link) return;
+        if (e.isIntersecting) {
+          spyLinks.forEach((l) => l.removeAttribute('aria-current'));
+          link.setAttribute('aria-current', 'location');
+        } else if (link.getAttribute('aria-current') === 'location') {
+          link.removeAttribute('aria-current');
+        }
+      });
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  byId.forEach((_, id) => {
+    const section = document.getElementById(id);
+    if (section) spy.observe(section);
+  });
+}
+
 /* ---------------- local clock (Shenzhen) ---------------- */
 const clocks = document.querySelectorAll<HTMLElement>('[data-clock]');
 if (clocks.length) {
@@ -131,14 +156,16 @@ document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
   btn.addEventListener('click', async () => {
     const value = btn.dataset.copy ?? '';
     const label = btn.querySelector<HTMLElement>('[data-copy-label]');
+    let ok = false;
     try {
       await navigator.clipboard.writeText(value);
-      if (label) {
-        label.textContent = btn.dataset.done ?? '';
-        window.setTimeout(() => (label.textContent = btn.dataset.idle ?? ''), 1600);
-      }
+      ok = true;
     } catch {
-      window.prompt('', value);
+      ok = false;
+    }
+    if (label) {
+      label.textContent = (ok ? btn.dataset.done : btn.dataset.fail) ?? '';
+      window.setTimeout(() => (label.textContent = btn.dataset.idle ?? ''), ok ? 1600 : 2600);
     }
   });
 });
@@ -244,14 +271,15 @@ if (!reduce) {
 
   document.querySelectorAll<HTMLElement>('[data-highlight]').forEach((el) => {
     const toks = split(el, 'fade');
+    // starts at 30% so text stays legible if the visitor stops mid-scroll
     gsap.fromTo(
       toks,
-      { opacity: 0.16 },
+      { opacity: 0.3 },
       {
         opacity: 1,
         ease: 'none',
         stagger: 0.08,
-        scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 52%', scrub: 0.5 },
+        scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 62%', scrub: 0.5 },
       },
     );
   });

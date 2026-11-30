@@ -1,56 +1,83 @@
 ---
 import { getDict, type Lang } from '../i18n';
+import { phrase } from '../lib/phrase';
 
 interface Props {
   lang: Lang;
 }
 
-const t = getDict(Astro.props.lang);
+const { lang } = Astro.props;
+const t = getDict(lang);
 const tech = t.tech;
 
-// 四个小图形：环境 / 评分 / 模型在环 / 程序化
-const icons = [
-  '<rect x="6" y="9" width="36" height="28" rx="4"/><path d="M6 16h36"/><path d="M14 24l5 4-5 4"/><path d="M23 32h9"/>',
-  '<rect x="9" y="6" width="30" height="36" rx="4"/><path d="M15 17l3 3 6-6"/><path d="M28 17h5"/><path d="M15 28l3 3 6-6"/><path d="M28 28h5"/>',
-  '<path d="M38 18a15 15 0 0 0-27-4"/><path d="M10 7v7h7"/><path d="M10 30a15 15 0 0 0 27 4"/><path d="M38 41v-7h-7"/><circle cx="24" cy="24" r="3.5"/>',
-  '<path d="M17 10c-5 0-5 4-5 7s0 7-5 7c5 0 5 4 5 7s0 7 5 7"/><path d="M31 10c5 0 5 4 5 7s0 7 5 7c-5 0-5 4-5 7s0 7-5 7"/><path d="M21 24l3 3 4-6"/>',
-];
+// 7 个步骤按 3 个阶段分组，编号连续
+let count = 0;
+const phases = tech.phases.map((ph) => ({
+  name: ph.name,
+  steps: ph.steps.map((name) => ({ name, no: String(++count).padStart(2, '0') })),
+}));
+const total = count;
 ---
 
 <section class="section tech" id="technology" aria-labelledby="tech-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="mono label">{tech.label}</p>
-      <h2 class="display h2" id="tech-title" data-split>{tech.title}</h2>
+      <h2 class="display h2" id="tech-title" set:html={phrase(tech.title, lang)} />
       <p class="lead">{tech.sub}</p>
     </div>
 
-    <ol class="tech__pillars">
-      {
-        tech.pillars.map((p, i) => (
-          <li class="tech__pillar">
-            <div class="tech__pillar-top">
-              <span class="mono">{String(i + 1).padStart(2, '0')}</span>
-              <svg class="tech__icon" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" set:html={icons[i]} />
-            </div>
-            <h3 class="display tech__title">{p.title}</h3>
-            <p class="tech__text">{p.text}</p>
-          </li>
-        ))
-      }
-    </ol>
+    <div class="pkg" data-pkg>
+      <figure class="pkg__tree" aria-label={tech.pkgLabel}>
+        <div class="pkg__bar">
+          <span class="pkg__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="mono pkg__path">~/deliveries/task_0427</span>
+          <span class="sample-tag">{t.services.sample}</span>
+        </div>
+        <ul class="pkg__list">
+          {
+            tech.tree.map((row) => (
+              <li
+                class:list={['pkg__row', `d${row.depth}`, { 'is-dir': row.name.endsWith('/') }]}
+                data-k={row.k || undefined}
+                style={`--depth: ${row.depth}`}>
+                <span class="mono pkg__name">{row.name}</span>
+                {row.note && <span class="pkg__note">{row.note}</span>}
+              </li>
+            ))
+          }
+        </ul>
+      </figure>
+
+      <ul class="pkg__pillars">
+        {
+          tech.pillars.map((p) => (
+            <li class="pkg__pillar" data-k={p.k}>
+              <h3 class="display pkg__title" set:html={phrase(p.title, lang)} />
+              <p class="pkg__text">{p.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
 
     <div class="flow">
-      <p class="mono label">{tech.flowLabel}</p>
-      <div class="flow__wrap" data-flow>
+      <h3 class="flow__title">{tech.flowTitle}</h3>
+      <div class="flow__wrap" data-flow style={`--total: ${total}`}>
         <span class="flow__line" aria-hidden="true"><span class="flow__pulse"></span></span>
-        <ol class="flow__track">
+        <ol class="flow__phases">
           {
-            tech.flow.map((step, i) => (
-              <li class="flow__step">
-                <span class="flow__node" aria-hidden="true" />
-                <span class="mono flow__n">{String(i + 1).padStart(2, '0')}</span>
-                <span class="flow__name">{step}</span>
+            phases.map((ph) => (
+              <li class="phase" style={`--n: ${ph.steps.length}`}>
+                <span class="phase__name">{ph.name}</span>
+                <ol class="phase__steps">
+                  {ph.steps.map((s) => (
+                    <li class="flow__step">
+                      <span class="flow__node" aria-hidden="true" />
+                      <span class="mono flow__n">{s.no}</span>
+                      <span class="flow__name">{s.name}</span>
+                    </li>
+                  ))}
+                </ol>
               </li>
             ))
           }
@@ -61,70 +88,180 @@ const icons = [
 </section>
 
 <style>
-  .tech__pillars {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
+  .tech {
+    padding-bottom: clamp(80px, 11vh, 128px);
   }
 
-  .tech__pillar {
+  /* ---------- delivery package ---------- */
+  .pkg {
     display: grid;
-    align-content: start;
-    gap: 16px;
-    padding: 24px 24px 28px;
-    border: 1px solid var(--line);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(24px, 4vw, 64px);
+    align-items: start;
+  }
+
+  .pkg__tree {
+    margin: 0;
+    border: 1px solid var(--line-2);
     border-radius: var(--radius);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 60%), var(--ink-2);
-    transition:
-      transform 0.4s var(--ease),
-      border-color 0.3s ease;
+    background:
+      linear-gradient(180deg, rgba(92, 225, 230, 0.04), transparent 40%),
+      var(--ink-2);
+    overflow: hidden;
   }
 
-  .tech__pillar:hover {
-    transform: translateY(-2px);
-    border-color: var(--line-2);
-  }
-
-  .tech__pillar-top {
+  .pkg__bar {
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    color: var(--fg-3);
-    margin-bottom: 18px;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
   }
 
-  .tech__icon {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .pkg__dots {
+    display: flex;
+    gap: 6px;
   }
 
-  .tech__title {
-    font-size: clamp(24px, 2vw, 30px);
-    line-height: 1.15;
+  .pkg__dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line-2);
   }
 
-  .tech__text {
+  .pkg__path {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--fg-2);
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+
+  .pkg__list {
+    padding: 10px 8px 14px;
+  }
+
+  .pkg__row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    gap: 20px;
+    align-items: baseline;
+    padding: 9px 12px;
+    border-radius: 10px;
+    transition: background-color 0.3s ease;
+  }
+
+  .pkg__name {
+    position: relative;
+    padding-left: calc(var(--depth) * 22px);
+    font-size: 13px;
+    text-transform: none;
+    letter-spacing: 0.02em;
+    color: var(--fg-2);
+    transition: color 0.3s ease;
+  }
+
+  .pkg__row.is-dir .pkg__name {
+    color: var(--fg);
+  }
+
+  /* indentation guide */
+  .pkg__row.d1 .pkg__name::before,
+  .pkg__row.d2 .pkg__name::before {
+    content: '';
+    position: absolute;
+    top: -9px;
+    bottom: -9px;
+    left: calc((var(--depth) - 1) * 22px + 5px);
+    width: 1px;
+    background: var(--line-2);
+  }
+
+  .pkg__note {
+    color: var(--fg-2);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .pkg__row.is-hot {
+    background: rgba(92, 225, 230, 0.08);
+  }
+
+  .pkg__row.is-hot .pkg__name {
+    color: var(--accent);
+  }
+
+  .pkg__pillars {
+    border-top: 1px solid var(--line-2);
+  }
+
+  .pkg__pillar {
+    display: grid;
+    gap: 8px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line-2);
+  }
+
+  .pkg__title {
+    font-size: clamp(22px, 1.9vw, 28px);
+    line-height: 1.2;
+    transition: color 0.3s ease;
+  }
+
+  .pkg__text {
     color: var(--fg-2);
     font-size: 15px;
   }
 
-  /* ---------- delivery flow ---------- */
+  .pkg__pillar.is-hot .pkg__title {
+    color: var(--accent);
+  }
+
+  /* ---------- delivery flow: 3 phases, 7 steps ---------- */
   .flow {
     display: grid;
-    gap: 28px;
+    gap: 20px;
     margin-top: clamp(72px, 9vw, 120px);
+  }
+
+  .flow__title {
+    font-size: 18px;
+    font-weight: 500;
   }
 
   .flow__wrap {
     position: relative;
   }
 
-  .flow__track {
+  .flow__phases {
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--total), minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .phase {
+    grid-column: span var(--n);
+  }
+
+  .phase__name {
+    display: flex;
+    align-items: flex-end;
+    height: 44px;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--line-2);
+    font-size: 14px;
+    color: var(--fg-3);
+  }
+
+  .phase__steps {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
     gap: 12px;
   }
 
@@ -132,9 +269,9 @@ const icons = [
     position: absolute;
     left: 0;
     right: 0;
-    top: 6px;
+    top: 68px;
     height: 1px;
-    background: var(--line-2);
+    background: var(--line);
     overflow: hidden;
   }
 
@@ -181,13 +318,22 @@ const icons = [
       transform: translateX(-80px);
     }
     to {
-      transform: translateX(calc(var(--track-w, 1200px)));
+      transform: translateX(var(--track-w, 1200px));
     }
   }
 
-  @media (max-width: 1100px) {
-    .tech__pillars {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  @keyframes flowY {
+    from {
+      transform: translateY(-80px);
+    }
+    to {
+      transform: translateY(var(--track-h, 560px));
+    }
+  }
+
+  @media (max-width: 960px) {
+    .pkg {
+      grid-template-columns: 1fr;
     }
   }
 
@@ -196,7 +342,24 @@ const icons = [
       padding-left: 32px;
     }
 
-    .flow__track {
+    .flow__phases {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .phase {
+      grid-column: auto;
+    }
+
+    .phase__name {
+      height: auto;
+      padding: 0;
+      margin: 0 0 12px;
+      border: 0;
+      font-size: 13px;
+    }
+
+    .phase__steps {
       grid-template-columns: 1fr;
       gap: 0;
     }
@@ -215,14 +378,13 @@ const icons = [
       left: -3px;
       width: 7px;
       height: 80px;
-      background: radial-gradient(closest-side, var(--accent), transparent);
       animation-name: flowY;
     }
 
     .flow__step {
       grid-template-columns: 36px minmax(0, 1fr);
       align-items: baseline;
-      padding: 0 0 22px;
+      padding: 0 0 20px;
     }
 
     .flow__node {
@@ -231,23 +393,31 @@ const icons = [
     }
   }
 
-  @keyframes flowY {
-    from {
-      transform: translateY(-80px);
-    }
-    to {
-      transform: translateY(var(--track-h, 560px));
-    }
-  }
-
   @media (max-width: 600px) {
-    .tech__pillars {
+    .pkg__row {
       grid-template-columns: 1fr;
+      gap: 2px;
+    }
+
+    .pkg__note {
+      padding-left: calc(var(--depth) * 22px);
+      font-size: 13px;
     }
   }
 </style>
 
 <script>
+  // 悬停某项能力时，点亮交付包里对应的文件（反过来也一样）
+  const pkg = document.querySelector<HTMLElement>('[data-pkg]');
+  if (pkg) {
+    const items = Array.from(pkg.querySelectorAll<HTMLElement>('[data-k]'));
+    const light = (k: string | null) => items.forEach((el) => el.classList.toggle('is-hot', k !== null && el.dataset.k === k));
+    items.forEach((el) => {
+      el.addEventListener('mouseenter', () => light(el.dataset.k ?? null));
+      el.addEventListener('mouseleave', () => light(null));
+    });
+  }
+
   // 让流动的光点按轨道实际长度跑完全程
   const wrap = document.querySelector<HTMLElement>('[data-flow]');
   if (wrap) {

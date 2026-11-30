@@ -4,20 +4,21 @@ import ModelVisual from './visuals/ModelVisual.astro';
 import SpeechVisual from './visuals/SpeechVisual.astro';
 import RubricVisual from './visuals/RubricVisual.astro';
 import { getDict, type Lang } from '../i18n';
+import { phrase } from '../lib/phrase';
 
 interface Props {
   lang: Lang;
 }
 
-const t = getDict(Astro.props.lang);
+const { lang } = Astro.props;
+const t = getDict(lang);
 const s = t.services;
 const n = s.items.length;
 ---
 
 <section class="svc" id="services" aria-labelledby="svc-title" style={`--n: ${n}`}>
   <div class="wrap svc__head">
-    <p class="mono label">{s.label}</p>
-    <h2 class="display h2" id="svc-title" data-split>{s.title}</h2>
+    <h2 class="display h2" id="svc-title" set:html={phrase(s.title, lang)} />
   </div>
 
   <div class="svc__track" data-svc>
@@ -42,12 +43,7 @@ const n = s.items.length;
             s.items.map((it, i) => (
               <article class="svc__item" data-svc-item={i} aria-labelledby={`svc-${i}`}>
                 <div class="svc__text">
-                  <p class="mono svc__code">
-                    {String(i + 1).padStart(2, '0')} — {it.code}
-                  </p>
-                  <h3 class="display h3" id={`svc-${i}`}>
-                    {it.name}
-                  </h3>
+                  <h3 class="display h3" id={`svc-${i}`} set:html={phrase(it.name, lang)} />
                   <p class="svc__summary">{it.summary}</p>
                   <ul class="tags">
                     {it.tags.map((tag) => (
@@ -56,10 +52,10 @@ const n = s.items.length;
                   </ul>
                 </div>
                 <div class="svc__visual">
-                  {i === 0 && <TrajectoryVisual t={s.traj} />}
+                  {i === 0 && <TrajectoryVisual t={s.traj} sample={s.sample} />}
                   {i === 1 && <ModelVisual t={s.model} />}
-                  {i === 2 && <SpeechVisual t={s.speech} />}
-                  {i === 3 && <RubricVisual t={s.rubric} />}
+                  {i === 2 && <SpeechVisual t={s.speech} sample={s.sample} />}
+                  {i === 3 && <RubricVisual t={s.rubric} sample={s.sample} />}
                 </div>
               </article>
             ))
@@ -74,11 +70,6 @@ const n = s.items.length;
   .svc {
     position: relative;
     padding-top: clamp(96px, 14vh, 168px);
-  }
-
-  .svc__head {
-    display: grid;
-    gap: 22px;
   }
 
   .svc__head .h2 {
@@ -108,10 +99,6 @@ const n = s.items.length;
     display: grid;
     gap: 18px;
     align-content: start;
-  }
-
-  .svc__code {
-    color: var(--accent);
   }
 
   .svc__summary {
@@ -207,28 +194,27 @@ const n = s.items.length;
       gap: 0;
     }
 
+    /* inactive chapters are hidden from the eye only: screen readers still read all four */
     .svc__item {
       grid-area: 1 / 1;
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
       gap: clamp(32px, 4vw, 64px);
       align-items: center;
       opacity: 0;
-      visibility: hidden;
       transform: translateY(28px);
+      pointer-events: none;
       transition:
         opacity 0.55s ease,
-        transform 0.9s var(--ease),
-        visibility 0s linear 0.55s;
+        transform 0.9s var(--ease);
     }
 
     .svc__item.is-active {
       opacity: 1;
-      visibility: visible;
       transform: none;
+      pointer-events: auto;
       transition:
         opacity 0.7s ease 0.1s,
-        transform 1s var(--ease) 0.1s,
-        visibility 0s;
+        transform 1s var(--ease) 0.1s;
     }
 
     .svc__visual {

@@ -8,11 +8,14 @@ const zh = {
     joinTitle: '加入 Tide AI · 数据贡献者招募',
     joinDescription:
       'Tide AI 正在招募 Agent 轨迹采集者与 3D 建模师：远程协作，按单结算，不收取任何费用。',
+    notFoundTitle: '页面不存在 · Tide AI',
   },
   a11y: {
     skip: '跳到正文',
     home: 'Tide AI 首页',
     mainNav: '主导航',
+    menuNav: '网站菜单',
+    footerNav: '页脚导航',
     menuOpen: '打开菜单',
     menuClose: '关闭菜单',
   },
@@ -27,11 +30,11 @@ const zh = {
     lang: 'EN',
     langLabel: 'Switch to English',
     tide: '潮位',
+    tideTitle: '页面浏览进度',
   },
   motion: { pause: '暂停动效', play: '播放动效' },
 
   hero: {
-    eyebrow: 'AI 训练数据 · Agent 环境 · 深圳',
     title: ['AI 的潮水，', '由<em>数据</em>推动。'],
     sub: 'Tide AI 为大模型与智能体团队生产训练数据：Agent 轨迹与任务环境、3D 建模、多语种语料与后训练数据。客户包括国内头部互联网大厂。',
     primary: '洽谈数据合作',
@@ -42,7 +45,7 @@ const zh = {
   },
 
   intro: {
-    label: '关于',
+    title: '关于 Tide AI',
     statement:
       '数据的价值不在条数，而在模型能从中学到什么。所以我们交付的，是有完整上下文的任务、能被程序核验的答案，和记录每一步的轨迹。',
     facts: [
@@ -54,33 +57,29 @@ const zh = {
   },
 
   services: {
-    label: '业务',
     title: '四条业务线，一个标准：可用、可验、可复现。',
     indexLabel: '业务列表',
+    sample: '示例',
     items: [
       {
-        code: 'AGENT',
         name: 'Agent 轨迹与任务环境',
         summary:
           '复现真实岗位的工作：可运行、可重置的环境，配套任务、专家参考解与评分细则，以及记录每一步操作的完整轨迹。场景覆盖零售、金融、制造、物流、软件等行业。',
         tags: ['可运行环境', '真实岗位任务', 'Rubric · Verifier', '多模型轨迹'],
       },
       {
-        code: '3D',
         name: '3D 建模数据',
         summary:
           '从一张图到一个可编辑的场景。Maya、Blender、3ds Max 全流程建模：既交付白模与精模，也完整记录从零到成型的建模过程。',
         tags: ['建模过程数据', '白模 · 精模', '程序化场景', 'Maya · Blender · 3ds Max'],
       },
       {
-        code: 'SPEECH',
         name: '语言数据采集',
         summary:
           '多语种、多方言的语音录制与文本语料：说话人招募、录制、转写、标注与质检，一条线完成。',
         tags: ['语音录制', '方言 · 多语种', '转写标注', '分层质检'],
       },
       {
-        code: 'POST-TRAINING',
         name: '后训练数据',
         summary:
           '面向 SFT、偏好对齐与评测：专家示范、对比偏好、可独立核对的评分细则，以及高仿真的办公多文件任务。',
@@ -125,7 +124,6 @@ const zh = {
   },
 
   case: {
-    label: '案例',
     title: '一套 1:1 户型场景：从图纸到可编辑模型。',
     body: '依据户型图与参考效果图，在 Blender 中按 1:1 尺寸建模：墙体与门窗洞口、家具灯具、程序化材质和预设机位，交付可以直接修改的完整场景，并附带批量出图脚本。',
     specs: [
@@ -144,21 +142,36 @@ const zh = {
   },
 
   tech: {
-    label: '技术',
     title: '我们自己也造 Agent。',
-    sub: '所以我们知道 Agent 卡在哪里、缺什么数据，也知道一条数据要满足什么，才算真正可用。',
-    pillars: [
-      { title: '环境工程', text: '把文件、数据库、API、网页和桌面应用封装成可启动、可重置、可复现的工作空间。' },
-      { title: '可验证的评分', text: '能用程序核验的，就不靠自述：评分细则、可执行的验证脚本与专家参考解成套交付。' },
-      { title: '模型在环', text: '交付前让强模型反复试跑，校准任务难度，检验评分能否区分对与错。' },
-      { title: '程序化生产', text: '用脚本和自研 Agent 辅助生产与自检，把人的时间留给真正需要判断的地方。' },
+    sub: '所以我们知道 Agent 卡在哪里、缺什么数据，也知道一条数据要满足什么，才算真正可用。下面是一个任务交付包的样子。',
+    pkgLabel: '任务交付包示例',
+    tree: [
+      { name: 'task_0427/', note: '', depth: 0, k: '' },
+      { name: 'instruction.md', note: '任务说明：岗位、背景、目标、交付物', depth: 1, k: '' },
+      { name: 'environment/', note: '可运行环境：文件、数据库、API、网页', depth: 1, k: 'env' },
+      { name: 'data/', note: '数据快照，已脱敏', depth: 2, k: 'env' },
+      { name: 'reset.sh', note: '一键重置到初始状态', depth: 2, k: 'env' },
+      { name: 'solution/', note: '专家参考解与计算依据', depth: 1, k: 'grade' },
+      { name: 'rubric.json', note: '评分细则：每条可独立判定，写明容差', depth: 1, k: 'grade' },
+      { name: 'verifier.py', note: '可执行的验证脚本', depth: 1, k: 'grade' },
+      { name: 'trajectories/', note: '多个模型的试跑轨迹与得分', depth: 1, k: 'model' },
+      { name: 'build/', note: '生成与自检脚本', depth: 1, k: 'prog' },
     ],
-    flowLabel: '交付流程',
-    flow: ['需求拆解', '规范与样例', '专家生产', '自动校验', '模型试跑', '人工抽检', '交付验收'],
+    pillars: [
+      { k: 'env', title: '环境工程', text: '把文件、数据库、API、网页和桌面应用封装成可启动、可重置、可复现的工作空间。' },
+      { k: 'grade', title: '可验证的评分', text: '能用程序核验的，就不靠自述：评分细则、可执行的验证脚本与专家参考解成套交付。' },
+      { k: 'model', title: '模型在环', text: '交付前让强模型反复试跑，校准任务难度，检验评分能否区分对与错。' },
+      { k: 'prog', title: '程序化生产', text: '用脚本和自研 Agent 辅助生产与自检，把人的时间留给真正需要判断的地方。' },
+    ],
+    flowTitle: '交付流程',
+    phases: [
+      { name: '准备', steps: ['需求拆解', '规范与样例'] },
+      { name: '生产', steps: ['专家生产', '自动校验'] },
+      { name: '验证与交付', steps: ['模型试跑', '人工抽检', '交付验收'] },
+    ],
   },
 
   vision: {
-    label: '愿景',
     big: 'All in <em>AI</em>.',
     bigPlain: 'All in AI.',
     body: 'Tide AI 起步于深圳。我们相信，AI 的每一次涨潮都由更好的数据推动。今天，我们为头部团队生产训练数据；接下来，我们要把这些积累变成自己的智能体。',
@@ -170,7 +183,6 @@ const zh = {
   },
 
   joinTeaser: {
-    label: '加入',
     title: '正在招募 Agent 轨迹采集者与 3D 建模师。',
     body: '远程协作，按单结算。我们不会以任何名义向你收取费用。',
     roles: ['Agent 轨迹采集者', '3D 建模师'],
@@ -178,7 +190,6 @@ const zh = {
   },
 
   contact: {
-    label: '联系',
     title: '聊聊你的数据需求。',
     body: '数据合作、投资交流，或者想加入我们，都可以直接联系。',
     rows: { email: '邮箱', phone: '电话', wechat: '微信', city: '城市' },
@@ -186,7 +197,7 @@ const zh = {
     pending: '即将公布',
     copy: '复制',
     copied: '已复制',
-    write: '写邮件',
+    copyFail: '请手动复制',
   },
 
   footer: {
@@ -197,19 +208,16 @@ const zh = {
   },
 
   join: {
-    eyebrow: '招募 · 远程 · 按单结算',
     title: ['把你的专业，', '变成 AI 的<em>训练数据</em>。'],
     sub: '我们正在寻找 Agent 轨迹采集者与 3D 建模师。远程协作、按单结算，首个任务即正式任务。',
     primary: '填写报名表',
     primaryPending: '报名表即将开放',
     secondary: '先联系我们',
     promise: '我们不会以押金、培训费、会员费等任何名义向你收取费用。',
-    rolesLabel: '岗位',
     rolesTitle: '两个方向，按单协作。',
     roles: [
       {
         name: 'Agent 轨迹采集者',
-        code: 'AGENT TRAJECTORY',
         pay: '按单结算',
         text: '在真实工作场景中完成任务，并按规范记录每一步的操作、依据与结果。你的行业经验，正是模型最缺的东西。',
         reqs: [
@@ -220,7 +228,6 @@ const zh = {
       },
       {
         name: '3D 建模师',
-        code: '3D MODELING',
         pay: '按件计费',
         text: '根据图片或参考模型，从零还原白模。你的建模过程本身，就是训练数据。',
         reqs: [
@@ -230,7 +237,6 @@ const zh = {
         ],
       },
     ],
-    stepsLabel: '流程',
     stepsTitle: '从报名到结算，四步。',
     steps: [
       { title: '在线报名', text: '填写基本信息、擅长方向与作品或经历。' },
@@ -238,7 +244,6 @@ const zh = {
       { title: '正式作业', text: '首个任务即正式任务，按规范完成并提交。' },
       { title: '验收结算', text: '验收通过后按单结算，单价与周期以项目说明为准。' },
     ],
-    faqLabel: '常见问题',
     faqTitle: '报名前，你可能想知道。',
     faq: [
       { q: '需要全职吗？', a: '不需要。按单协作，时间自己安排，在约定周期内交付即可。' },
@@ -255,6 +260,14 @@ const zh = {
     ],
     ctaTitle: '准备好了，就从第一单开始。',
     privacy: '提交报名即表示你同意我们为招募沟通的目的处理你提供的信息。',
+  },
+
+  notFound: {
+    heading: '这片海域，还没画进海图。',
+    text: '你要找的页面不存在：可能是链接写错了，或者页面已经搬走。',
+    home: '回到首页',
+    alt: 'This page doesn’t exist.',
+    altHome: 'English home',
   },
 };
 

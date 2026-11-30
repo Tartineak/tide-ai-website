@@ -1,6 +1,7 @@
 ---
 import Arrow from './Arrow.astro';
 import { getDict, joinPath, type Lang } from '../i18n';
+import { phrase } from '../lib/phrase';
 
 interface Props {
   lang: Lang;
@@ -22,8 +23,7 @@ const j = t.joinTeaser;
         }
       </svg>
       <div class="jt__copy">
-        <p class="mono label">{j.label}</p>
-        <h2 class="display h2 jt__title" id="join-title" data-split>{j.title}</h2>
+        <h2 class="display h2 jt__title" id="join-title" set:html={phrase(j.title, lang)} />
         <p class="lead">{j.body}</p>
       </div>
       <div class="jt__side">

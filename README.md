@@ -42,6 +42,7 @@ server {
   server_name your-domain.com;
   root /var/www/tide-ai/dist;
   index index.html;
+  error_page 404 /404.html;
   location / { try_files $uri $uri/ =404; }
   location /_astro/ { expires 1y; add_header Cache-Control "public, immutable"; }
   gzip on;

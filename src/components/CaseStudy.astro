@@ -5,12 +5,14 @@ import living from '../assets/cases/living.png';
 import bedroom from '../assets/cases/bedroom.png';
 import study from '../assets/cases/study.png';
 import { getDict, type Lang } from '../i18n';
+import { phrase } from '../lib/phrase';
 
 interface Props {
   lang: Lang;
 }
 
-const t = getDict(Astro.props.lang);
+const { lang } = Astro.props;
+const t = getDict(lang);
 const c = t.case;
 const formats: ('avif' | 'webp')[] = ['avif', 'webp'];
 const shots = [
@@ -24,14 +26,13 @@ const shots = [
   <div class="wrap">
     <div class="case__top">
       <div class="case__copy">
-        <p class="mono label">{c.label}</p>
-        <h2 class="display h2" id="case-title" data-split>{c.title}</h2>
+        <h2 class="display h2" id="case-title" set:html={phrase(c.title, lang)} />
         <p class="case__body">{c.body}</p>
         <dl class="case__specs">
           {
             c.specs.map((s) => (
               <div>
-                <dt class="mono">{s.k}</dt>
+                <dt>{s.k}</dt>
                 <dd>{s.v}</dd>
               </div>
             ))
@@ -66,10 +67,6 @@ const shots = [
   .case {
     background: var(--sand);
     color: var(--sand-ink);
-  }
-
-  .case .label {
-    color: var(--sand-fg-2);
   }
 
   .case :global(.display em) {
@@ -109,7 +106,8 @@ const shots = [
 
   .case__specs dt {
     color: var(--sand-fg-2);
-    padding-top: 3px;
+    font-size: 14px;
+    padding-top: 2px;
   }
 
   .frame {

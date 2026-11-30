@@ -2,15 +2,16 @@
 // 后训练数据：一份评分细则逐条被判定，分数随之累加。
 interface Props {
   t: { title: string; scoreLabel: string; items: { text: string; score: number; got: number }[] };
+  sample: string;
 }
-const { t } = Astro.props;
+const { t, sample } = Astro.props;
 const max = t.items.reduce((a, it) => a + it.score, 0);
 const total = t.items.reduce((a, it) => a + it.got, 0);
 ---
 
 <div class="rv" data-seq data-interval="650" data-hold="3000">
   <div class="rv__head">
-    <span class="mono rv__title">{t.title}</span>
+    <span class="rv__name"><span class="mono rv__title">{t.title}</span><span class="sample-tag">{sample}</span></span>
     <span class="rv__score">
       <span class="mono">{t.scoreLabel}</span>
       <b class="display" data-score>{total}</b>
@@ -69,6 +70,13 @@ const total = t.items.reduce((a, it) => a + it.got, 0);
     gap: 16px;
     padding: 16px 20px;
     border-bottom: 1px solid var(--line);
+  }
+
+  .rv__name {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
   }
 
   .rv__title {
@@ -168,7 +176,7 @@ const total = t.items.reduce((a, it) => a + it.got, 0);
     padding: 12px 20px;
     border-top: 1px solid var(--line);
     color: var(--fg-3);
-    font-size: 11px;
+    font-size: 12px;
     text-transform: none;
   }
 </style>

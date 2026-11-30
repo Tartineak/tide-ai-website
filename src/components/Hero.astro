@@ -16,7 +16,6 @@ const t = getDict(lang);
   <TideBackdrop />
 
   <div class="wrap hero__inner">
-    <p class="mono hero__eyebrow hero-in" style="--d: 0.05s">{t.hero.eyebrow}</p>
     <h1 class="display hero__title" id="hero-title">
       {
         t.hero.title.map((line, i) => (
@@ -59,11 +58,6 @@ const t = getDict(lang);
     position: relative;
     z-index: 2;
     padding-bottom: clamp(36px, 7vh, 88px);
-  }
-
-  .hero__eyebrow {
-    color: var(--fg-2);
-    margin-bottom: clamp(18px, 3vh, 32px);
   }
 
   .hero__title {

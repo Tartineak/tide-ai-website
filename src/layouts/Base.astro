@@ -18,7 +18,7 @@ interface Props {
 
 const { lang, page } = Astro.props;
 const t = getDict(lang);
-const title = page === 'join' ? t.meta.joinTitle : t.meta.title;
+const title = page === 'join' ? t.meta.joinTitle : page === 'notfound' ? t.meta.notFoundTitle : t.meta.title;
 const description = page === 'join' ? t.meta.joinDescription : t.meta.description;
 const abs = (p: string) => (site.url ? new URL(p, site.url).href : p);
 ---
@@ -33,9 +33,17 @@ const abs = (p: string) => (site.url ? new URL(p, site.url).href : p);
     <meta name="theme-color" content="#070c11" />
     <meta name="format-detection" content="telephone=no" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate" hreflang="zh-CN" href={abs(pagePath('zh', page))} />
-    <link rel="alternate" hreflang="en" href={abs(pagePath('en', page))} />
-    {site.url && <link rel="canonical" href={abs(pagePath(lang, page))} />}
+    {
+      page === 'notfound' ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="alternate" hreflang="zh-CN" href={abs(pagePath('zh', page))} />
+          <link rel="alternate" hreflang="en" href={abs(pagePath('en', page))} />
+          {site.url && <link rel="canonical" href={abs(pagePath(lang, page))} />}
+        </>
+      )
+    }
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

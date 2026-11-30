@@ -11,7 +11,6 @@ const v = t.vision;
 
 <section class="section vision" id="vision" aria-labelledby="vision-title">
   <div class="wrap">
-    <p class="mono label">{v.label}</p>
     <h2 class="display vision__big" id="vision-title" aria-label={v.bigPlain} data-split="chars" set:html={v.big} />
 
     <div class="vision__grid">
@@ -41,7 +40,6 @@ const v = t.vision;
   }
 
   .vision__big {
-    margin-top: 28px;
     font-size: clamp(60px, 18vw, 300px);
     line-height: 0.92;
     letter-spacing: -0.03em;

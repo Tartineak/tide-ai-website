@@ -1,12 +1,14 @@
 ---
 import { getDict, type Lang } from '../i18n';
+import { phrase } from '../lib/phrase';
 import { site } from '../site.config';
 
 interface Props {
   lang: Lang;
 }
 
-const t = getDict(Astro.props.lang);
+const { lang } = Astro.props;
+const t = getDict(lang);
 const c = t.contact;
 const rows = [
   { key: 'email', label: c.rows.email, value: site.contact.email, href: site.contact.email ? `mailto:${site.contact.email}` : '', copy: true },
@@ -18,9 +20,8 @@ const rows = [
 
 <section class="section contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap contact__grid">
-    <div class="contact__copy">
-      <p class="mono label">{c.label}</p>
-      <h2 class="display contact__title" id="contact-title" data-split>{c.title}</h2>
+    <div class="contact__intro">
+      <h2 class="display contact__title" id="contact-title" set:html={phrase(c.title, lang)} />
       <p class="lead">{c.body}</p>
     </div>
 
@@ -28,7 +29,7 @@ const rows = [
       {
         rows.map((r) => (
           <div class="contact__row">
-            <dt class="mono">{r.label}</dt>
+            <dt>{r.label}</dt>
             <dd>
               {r.value ? (
                 r.href ? (
@@ -42,8 +43,16 @@ const rows = [
                 <span class="contact__value is-pending">{c.pending}</span>
               )}
               {r.value && r.copy && (
-                <button class="contact__copybtn mono" type="button" data-copy={r.value} data-idle={c.copy} data-done={c.copied}>
-                  <span data-copy-label>{c.copy}</span>
+                <button
+                  class="contact__copybtn"
+                  type="button"
+                  data-copy={r.value}
+                  data-idle={c.copy}
+                  data-done={c.copied}
+                  data-fail={c.copyFail}>
+                  <span data-copy-label aria-live="polite">
+                    {c.copy}
+                  </span>
                 </button>
               )}
             </dd>
@@ -66,7 +75,7 @@ const rows = [
     align-items: end;
   }
 
-  .contact__copy {
+  .contact__intro {
     display: grid;
     gap: 22px;
   }
@@ -94,6 +103,7 @@ const rows = [
 
   .contact__row dt {
     color: var(--fg-3);
+    font-size: 14px;
   }
 
   .contact__row dd {
@@ -116,9 +126,10 @@ const rows = [
   .contact__copybtn {
     flex: none;
     min-height: 44px;
-    padding: 0 14px;
+    padding: 0 16px;
     border: 1px solid var(--line-2);
     border-radius: 999px;
+    font-size: 13px;
     color: var(--fg-2);
     transition:
       color 0.25s ease,
