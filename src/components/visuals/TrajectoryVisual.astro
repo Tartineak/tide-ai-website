@@ -71,6 +71,19 @@ const { t, sample } = Astro.props;
     background: var(--line-2);
   }
 
+  /* on a narrow phone the task name gets its own line, so it never runs under the tags */
+  @media (max-width: 520px) {
+    .traj__bar {
+      flex-wrap: wrap;
+      row-gap: 8px;
+    }
+
+    .traj__bar .traj__title {
+      order: 9;
+      flex-basis: 100%;
+    }
+  }
+
   .traj__title {
     flex: 1;
     min-width: 0;

@@ -11,7 +11,7 @@ const { lang } = Astro.props;
 const ind = getDict(lang).industries;
 ---
 
-<section class="section industries" id="industries" aria-labelledby="ind-title">
+<section class="section industries g-lines tone-light" id="industries" aria-labelledby="ind-title">
   <div class="wrap">
     <div class="section-head">
       <h2 class="display h2" id="ind-title" set:html={phrase(ind.title, lang)} />
@@ -50,11 +50,14 @@ const ind = getDict(lang).industries;
   .ind__name {
     font-size: clamp(20px, 1.7vw, 26px);
     line-height: 1.25;
-    transition: color 0.3s ease;
+    transition:
+      color 0.3s ease,
+      transform 0.45s var(--ease);
   }
 
   .ind__row:hover .ind__name {
     color: var(--accent);
+    transform: translateX(4px);
   }
 
   .ind__tasks {

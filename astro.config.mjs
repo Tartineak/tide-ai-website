@@ -7,4 +7,6 @@ export default defineConfig({
   trailingSlash: 'ignore',
   build: { format: 'directory' },
   devToolbar: { enabled: false },
+  // 首屏 3D（three.js）是单独按需加载的文件，体积大是预期的
+  vite: { build: { chunkSizeWarningLimit: 700 } },
 });

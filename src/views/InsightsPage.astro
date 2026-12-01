@@ -21,7 +21,7 @@ const ins = getDict(lang).insights;
     </div>
   </section>
 
-  <section class="ip-list" aria-labelledby="ip-title">
+  <section class="ip-list tone-light seam-dawn" aria-labelledby="ip-title">
     <div class="wrap">
       <InsightsList lang={lang} />
     </div>
@@ -29,7 +29,7 @@ const ins = getDict(lang).insights;
 
   <Glossary lang={lang} />
 
-  <section class="section ip-cta" aria-label={ins.ctaTitle}>
+  <section class="section ip-cta tone-light" aria-label={ins.ctaTitle}>
     <div class="wrap ip-cta__inner">
       <p class="display ip-cta__title">{ins.ctaTitle}</p>
       <a class="btn btn--solid" href={contactHref(lang, 'insights')}>{ins.cta}<Arrow /></a>
@@ -60,6 +60,7 @@ const ins = getDict(lang).insights;
   }
 
   .ip-list {
+    padding-top: clamp(96px, 14vh, 150px);
     padding-bottom: clamp(24px, 4vh, 48px);
   }
 

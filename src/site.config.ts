@@ -10,11 +10,11 @@ export const site = {
 
   contact: {
     /** 商务邮箱，例如 'hello@your-domain.com' */
-    email: '',
-    /** 电话，例如 '+86 138 0000 0000' */
+    email: 'tideaicn@outlook.com',
+    /** 电话，例如 '+86 138 0000 0000'（留空时整行隐藏） */
     phone: '',
     /** 微信号 */
-    wechat: '',
+    wechat: 'VossLeo723',
   },
 
   /**
@@ -22,6 +22,9 @@ export const site = {
    * 在飞书里创建表单 → 复制“分享链接”→ 粘贴到这里，报名按钮会自动启用。
    */
   joinFormUrl: 'https://scndoh78o3dq.feishu.cn/share/base/shrcnzJy3yrGSKEpth84RZKzj9d?theme=dark',
+
+  /** 开源项目 SceneGuard 的链接（GitHub 或项目主页）。填上后，技术板块的获奖卡片会出现“查看项目”按钮 */
+  sceneguardUrl: 'https://github.com/Regulus-24/SceneGuard',
 
   /**
    * 数据看板：只有填了真实数字才会在首页显示（为空时整块隐藏）。

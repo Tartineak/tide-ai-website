@@ -10,7 +10,7 @@ const t = getDict(Astro.props.lang);
 const v = t.vision;
 ---
 
-<section class="section vision" id="vision" aria-labelledby="vision-title">
+<section class="section vision tone-light" id="vision" aria-labelledby="vision-title">
   <div class="wrap">
     <h2 class="display vision__big" id="vision-title" aria-label={v.bigPlain} data-split="chars" set:html={v.big} />
 
@@ -45,7 +45,7 @@ const v = t.vision;
 <style>
   .vision {
     background:
-      radial-gradient(70% 50% at 85% 20%, rgba(92, 225, 230, 0.06), transparent 70%),
+      radial-gradient(70% 50% at 85% 20%, rgba(10, 127, 139, 0.1), transparent 70%),
       var(--ink-1);
     overflow: hidden;
   }

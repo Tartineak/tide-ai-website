@@ -6,10 +6,10 @@ const en: Dict = {
   meta: {
     title: 'Tide AI · Training data for models and agents',
     description:
-      'Tide AI is a Shenzhen-based AI data company producing agent trajectories and task environments, 3D modeling data, multilingual corpora and post-training data for model and agent teams.',
+      'Tide AI is a Shenzhen-based AI data company producing agent trajectories and task environments, 3D and multimodal data, speech and multilingual corpora, and post-training and expert evaluation data for model and agent teams.',
     joinTitle: 'Join Tide AI · Contributors wanted',
     joinDescription:
-      'Tide AI is recruiting contributors for agent trajectories, 3D modeling, language data and post-training data: remote, paid per task, never any fees.',
+      'Tide AI is recruiting contributors across all its work: agent trajectories, 3D modeling, multimodal and video CoT, digital humans, language data, and post-training and expert evaluation. Remote, paid per task, never any fees.',
     notFoundTitle: 'Page not found · Tide AI',
     insightsTitle: 'Insights · Tide AI',
     insightsDescription: 'Field notes from Tide AI on agents, post-training and data quality — plus a short glossary of AI data terms.',
@@ -42,7 +42,7 @@ const en: Dict = {
 
   hero: {
     title: ['The tide of AI', 'is moved by <em>data</em>.'],
-    sub: 'Tide AI produces training data for model and agent teams: agent trajectories and task environments, 3D modeling, multilingual corpora and post-training data. Our clients include leading Chinese internet companies and several frontier model labs.',
+    sub: 'Tide AI produces training and evaluation data for model and agent teams: agent trajectories and environments, 3D and multimodal, speech corpora, and post-training and expert evaluation. Our clients include leading Chinese internet companies and several frontier model labs.',
     primary: 'Discuss a data project',
     secondary: 'Become a contributor',
     city: 'Shenzhen · 深圳',
@@ -54,10 +54,29 @@ const en: Dict = {
     title: 'About Tide AI',
     statement:
       'Data isn’t valuable for its row count, but for what a model can learn from it. So we deliver tasks with full context, answers a program can verify, and trajectories that record every step.',
+    whoTitle: 'Who we are',
+    who: [
+      'Tide AI is an AI data company rooted in Shenzhen. The team came together in Shenzhen in 2026, and the company is due to be formally incorporated in early 2027.',
+      'We produce training and evaluation data for model and agent teams; our clients include leading Chinese internet companies and several frontier model labs. We build agents as well as data: our open-source project SceneGuard won the Open Source Rising Star Award at the GOAI 2026 World AI Open Source Competition.',
+    ],
+    pillars: [
+      {
+        title: 'What we make',
+        text: 'Four kinds of data: agent trajectories and task environments; 3D and multimodal (3D modeling, multimodal reasoning, video CoT, digital humans); speech and language corpora; post-training and expert evaluation (domain-expert questions, demonstrations, preference data and rubrics).',
+      },
+      {
+        title: 'How we make it',
+        text: 'Domain experts and contributors work to written specs, scripts and in-house agents assist production and self-checks, strong models trial-run tasks to calibrate difficulty, and five quality gates check every item.',
+      },
+      {
+        title: 'Why us',
+        text: 'We build agents ourselves, so we know where models get stuck and what data they lack. Every task ships with executable verification and grading — not just data, but a finished product that goes straight into training.',
+      },
+    ],
     facts: [
-      { k: 'Service lines', v: '4' },
+      { k: 'Services', v: '4 kinds' },
       { k: 'Clients', v: 'Big tech · frontier labs' },
-      { k: 'R&D', v: 'In-house agents' },
+      { k: 'Open source', v: 'GOAI 2026 Rising Star' },
       { k: 'HQ', v: 'Shenzhen' },
     ],
   },
@@ -91,7 +110,7 @@ const en: Dict = {
   },
 
   services: {
-    title: 'Four lines of work. One standard: usable, verifiable, reproducible.',
+    title: 'Four kinds of work. One standard: usable, verifiable, reproducible.',
     indexLabel: 'Service lines',
     sample: 'Example',
     items: [
@@ -102,22 +121,22 @@ const en: Dict = {
         tags: ['Runnable environments', 'Real-job tasks', 'Rubric · Verifier', 'Multi-model trajectories'],
       },
       {
-        name: '3D Modeling Data',
+        name: '3D & Multimodal Data',
         summary:
-          'From a single image to an editable scene. End-to-end modeling in Maya, Blender and 3ds Max — base meshes and finished models, plus a full record of the modeling process from zero to final.',
-        tags: ['Modeling-process data', 'Base mesh · Final model', 'Procedural scenes', 'Maya · Blender · 3ds Max'],
+          'Teaching models to understand space, images and time. 3D modeling: from one image to an editable scene, with the full modeling process recorded; multimodal reasoning: image-and-text questions that take several reasoning steps to get right; video CoT: what is seen and what follows from it, written out along the timeline; digital humans: the portrait, lip-sync and motion data used to train them, and finished digital-human avatars and videos.',
+        tags: ['3D modeling process', 'Multimodal reasoning', 'Video CoT', 'Digital humans · data & production'],
       },
       {
-        name: 'Language Data Collection',
+        name: 'Speech & Language Data',
         summary:
           'Speech recordings and text corpora across languages and dialects: speaker recruiting, recording, transcription, annotation and QA in one pipeline.',
         tags: ['Speech recording', 'Dialects · Languages', 'Transcription', 'Layered QA'],
       },
       {
-        name: 'Post-training Data',
+        name: 'Post-training & Expert Evaluation',
         summary:
-          'For SFT, preference alignment and evaluation: expert demonstrations, pairwise preferences, rubrics that can be checked independently, and high-fidelity multi-file office tasks.',
-        tags: ['SFT demonstrations', 'Preference data', 'Eval sets', 'Office tasks'],
+          'For SFT, preference alignment and evaluation: questions written and graded by domain experts in medicine, law, finance and engineering, expert demonstrations, pairwise preferences, independently checkable rubrics, and high-fidelity multi-file office tasks.',
+        tags: ['Domain-expert questions', 'Expert evaluation', 'SFT · Preference data', 'Rubrics'],
       },
     ],
     traj: {
@@ -197,6 +216,14 @@ const en: Dict = {
       { k: 'model', title: 'Model in the loop', text: 'Before delivery, strong models run each task repeatedly to calibrate difficulty and confirm the grading separates right from wrong.' },
       { k: 'prog', title: 'Programmatic production', text: 'Scripts and in-house agents assist production and self-checks, so human time goes where judgment is needed.' },
     ],
+    award: {
+      label: 'Open source',
+      name: 'SceneGuard',
+      desc: 'Quality gates and controlled repair for 3D assets',
+      prize: 'GOAI 2026 World AI Open Source Competition · Open Source Rising Star Award',
+      text: 'Inspection, controlled repair and independent acceptance for GLB 3D assets: a Manager coordinates four specialised agents, turning “find the problem → plan → human approval → edit a copy → independent review → release or roll back” into a traceable workflow. Open source under Apache-2.0.',
+      link: 'View the project',
+    },
   },
 
   industries: {
@@ -300,6 +327,9 @@ const en: Dict = {
       { term: 'SFT (supervised fine-tuning)', text: 'Showing a model high-quality demonstrations so it learns how to answer and how to act.' },
       { term: 'Preference data', text: 'Comparisons or rankings of several answers to the same prompt, telling the model which is better.' },
       { term: 'Reinforcement learning (RL)', text: 'Letting a model try again and again in an environment, adjusting its behaviour from grading signals.' },
+      { term: 'Multimodal', text: 'A model’s ability to understand several kinds of input at once: text, images, audio and video.' },
+      { term: 'Video CoT', text: 'CoT (chain of thought) means writing reasoning out step by step. Video CoT does this for a video: what is seen along the timeline, and what follows from it.' },
+      { term: 'Digital human', text: 'An AI-generated virtual person who can speak, with expressions and movement.' },
       { term: 'Base mesh', text: 'In 3D modeling, the starting model with shape and proportion only — no materials or detail yet.' },
     ],
   },
@@ -330,7 +360,7 @@ const en: Dict = {
       },
       {
         title: 'Today',
-        text: 'So we started bringing real work into the training ground. Today Tide AI produces training data for leading Chinese internet companies and several frontier model labs — from runnable agent environments to 3D modeling process data, multilingual speech and post-training data — feeding our clients’ training and evaluation pipelines.',
+        text: 'So we started bringing real work into the training ground. Today Tide AI produces training data for leading Chinese internet companies and several frontier model labs — from runnable agent environments to 3D and multimodal, speech corpora, and post-training and expert evaluation data — feeding our clients’ training and evaluation pipelines.',
       },
       {
         title: 'What’s next',
@@ -338,16 +368,16 @@ const en: Dict = {
       },
     ],
     roadmap: [
-      { when: '2026', title: 'Start', text: 'The team forms in Shenzhen and takes on data projects for leading internet companies and frontier model labs.' },
+      { when: '2026', title: 'Start', text: 'The team forms in Shenzhen and takes on data projects for leading internet companies and frontier model labs; our open-source project SceneGuard wins the Open Source Rising Star Award at the GOAI 2026 World AI Open Source Competition.' },
       { when: 'Early 2027', title: 'Incorporation', text: 'The company is formally registered; we grow our network of experts and contributors.' },
       { when: 'Next', title: 'Agents', text: 'Building on our data and environments, we develop agent products of our own.' },
     ],
   },
 
   joinTeaser: {
-    title: 'Now recruiting contributors in four directions.',
+    title: 'Six directions, now recruiting contributors.',
     body: 'Remote, paid per task. We never charge you anything.',
-    roles: ['Agent trajectory contributor', '3D modeler', 'Language data contributor', 'Post-training expert'],
+    roles: ['Agent trajectory contributor', '3D modeler', 'Multimodal and video annotator', 'Digital-human talent and creator', 'Language data contributor', 'Post-training and evaluation expert'],
     cta: 'See roles and apply',
   },
 
@@ -367,16 +397,17 @@ const en: Dict = {
     rights: '© 2026 Tide AI',
     city: 'Shenzhen',
     top: 'Back to top',
+    credit: 'Star map texture: Solar System Scope (CC BY 4.0)',
   },
 
   join: {
     title: ['Turn your expertise', 'into <em>training data</em>.'],
-    sub: 'We’re looking for contributors in agent trajectories, 3D modeling, language data and post-training data. Remote and paid per task — and your first task is a real one.',
+    sub: 'We’re recruiting across all our work: agent trajectories, 3D modeling, multimodal and video CoT, digital humans, language data, and post-training and expert evaluation. Remote and paid per task — and your first task is a real one.',
     primary: 'Fill in the application',
     primaryPending: 'Application opens soon',
     secondary: 'Contact us first',
     promise: 'We will never charge you a deposit, training fee, membership fee or any other fee.',
-    rolesTitle: 'Four directions, paid per task.',
+    rolesTitle: 'Six directions, paid per task.',
     roles: [
       {
         name: 'Agent trajectory contributor',
@@ -399,6 +430,26 @@ const en: Dict = {
         ],
       },
       {
+        name: 'Multimodal and video annotator',
+        pay: 'Paid per task',
+        text: 'Write out step-by-step reasoning for images and video: what is seen, what it rests on, and what follows. Multimodal reasoning questions and video CoT both belong here.',
+        reqs: [
+          'A clear thinker who can set reasoning down step by step',
+          'Careful enough to watch and check video closely for long stretches',
+          'A background in science, engineering, medicine or law is a plus',
+        ],
+      },
+      {
+        name: 'Digital-human talent and creator',
+        pay: 'Paid per clip or per piece',
+        text: 'Two ways to work with us: appear on camera reading, talking or performing set movements, giving digital-human models portrait, lip-sync and motion data; or create digital-human avatars and videos with digital-human and AI video tools.',
+        reqs: [
+          'On camera: natural presence, clear speech, a quiet well-lit place to record, and a signed portrait and data-use consent',
+          'Creating: hands-on with at least one digital-human or AI video tool; editing or character work a plus',
+          'Able to deliver steadily on an agreed schedule',
+        ],
+      },
+      {
         name: 'Language data contributor',
         pay: 'Paid per task',
         text: 'Record read-aloud or conversational speech to spec, or transcribe recordings word for word. Dialect and foreign-language speakers are especially welcome.',
@@ -409,9 +460,9 @@ const en: Dict = {
         ],
       },
       {
-        name: 'Post-training expert',
+        name: 'Post-training and evaluation expert',
         pay: 'Paid per task',
-        text: 'Use your expertise to write model demonstrations, compare answers, and design grading rubrics.',
+        text: 'Use your expertise to write and grade evaluation questions, write model demonstrations, compare answers, and design grading rubrics.',
         reqs: [
           'A degree, or solid depth in a field such as medicine, law, finance, science or engineering',
           'Clear, rigorous writing',

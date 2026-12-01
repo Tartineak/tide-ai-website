@@ -5,10 +5,10 @@
 
 :root {
   /* night sea */
-  --ink-0: #04070a;
-  --ink-1: #070c11;
-  --ink-2: #0b141b;
-  --ink-3: #112029;
+  --ink-0: #050b13;
+  --ink-1: #08111b;
+  --ink-2: #0d1a26;
+  --ink-3: #142735;
   --fg: #e8eeec;
   --fg-2: #a3b3b6;
   --fg-3: #6f8186;
@@ -40,8 +40,106 @@
   --radius-lg: 24px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --nav-h: 72px;
+  --shadow-panel: 0 30px 70px -36px rgba(0, 0, 0, 0.85), 0 2px 10px -4px rgba(0, 0, 0, 0.5);
 
   color-scheme: dark;
+}
+
+/* ---------- tone: from night to morning ----------
+   Every page opens at night (the 3D sea and a dark section or two), dawn breaks at one seam, and the
+   reading sections below sit on the light morning ground: long text reads better dark-on-light.
+   .tone-light re-points the tokens, so every component inside reads right without its own rules. */
+.tone-light {
+  --ink-0: #d6e0e4;
+  --ink-1: #e2eaed;
+  --ink-2: #eff4f5;
+  --ink-3: #c9d6db;
+  --fg: #0c1d27;
+  --fg-2: #3a535e;
+  --fg-3: #4f6772;
+  --line: rgba(12, 44, 58, 0.1);
+  --line-2: rgba(12, 44, 58, 0.18);
+  --accent: #0a7f8b;
+  --accent-ink: #ffffff;
+  --ok: #15804d;
+  --warn: #9a6410;
+  --shadow-panel: 0 28px 64px -34px rgba(14, 52, 68, 0.32), 0 2px 10px -4px rgba(14, 52, 68, 0.12);
+  background-color: var(--ink-1);
+  color: var(--fg);
+  color-scheme: light;
+}
+
+.tone-light .btn--solid:hover {
+  background: #1d3644;
+}
+
+/* dawn: the one seam where the night ground turns into the morning ground, over the section's top padding,
+   so no heading ever sits on the mid-tone */
+.seam-dawn {
+  --dawn-from: #08111b;
+  position: relative;
+  isolation: isolate;
+}
+
+/* drawn on its own layer that reaches 1px above the section, so the edge (often on a half pixel) never shows
+   the section's light base colour as a line */
+.seam-dawn::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  z-index: -1;
+  height: 172px;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--dawn-from) 0, #2f5567 45px, #c3d4db 105px, #e2eaed 171px);
+}
+
+/* ---------- section grounds ----------
+   night: one step lighter than the page (shift), a soft halo (about)
+   morning: a lit band (technology), a dusk wash (client FAQ), halos, and a faint tide-contour chart */
+/* the section before dawn: night blue that starts to pale over its last stretch */
+.g-surface {
+  background: linear-gradient(180deg, #0e2130 0, #0e2130 calc(100% - 140px), #1f4253 100%);
+}
+
+.g-halo {
+  background:
+    radial-gradient(50% 60% at 20% 30%, rgba(92, 225, 230, 0.07), transparent 70%),
+    radial-gradient(45% 55% at 85% 75%, rgba(110, 140, 255, 0.06), transparent 70%);
+}
+
+.tone-light.g-halo {
+  background:
+    radial-gradient(52% 60% at 22% 30%, rgba(255, 255, 255, 0.62), transparent 70%),
+    radial-gradient(45% 55% at 85% 75%, rgba(10, 127, 139, 0.1), transparent 70%),
+    var(--ink-1);
+}
+
+.g-band {
+  background:
+    radial-gradient(70% 90% at 100% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+    linear-gradient(180deg, #c8dbe3 0%, #cfe1e7 100%);
+}
+
+.g-dusk {
+  background: linear-gradient(180deg, #c4d8e0 0%, #d3e1e6 38%, #e2eaed 100%);
+}
+
+.g-lines {
+  isolation: isolate;
+}
+
+.g-lines::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('/assets/tide-contours.svg') center / cover no-repeat;
+  opacity: 0.85;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 35%, #000 75%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 35%, #000 75%);
 }
 
 /* ---------- base ---------- */
@@ -54,14 +152,15 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  background: var(--ink-1);
+  /* deep-sea ground: night blue at the top, sinking to abyss at the bottom */
+  background: linear-gradient(180deg, #08111b 0%, #0a1724 30%, #091521 62%, #060d16 100%) var(--ink-1);
   scrollbar-color: #2a3b45 var(--ink-0);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--ink-1);
+  background: transparent;
   color: var(--fg);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -135,6 +234,31 @@ ol {
   border-radius: 6px;
 }
 
+/* stardust — a fixed, faint sky behind every section (two scales so the tile never reads as a grid) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    url('/textures/stardust.svg') 0 0 / 640px 640px,
+    url('/textures/stardust.svg') 211px 377px / 980px 980px;
+  opacity: 0.7;
+}
+
+/* moonlight and sea glow drifting down the page, alternating sides */
+main {
+  background:
+    radial-gradient(1100px 760px at 100% 7%, rgba(92, 225, 230, 0.075), transparent 66%),
+    radial-gradient(900px 700px at 0% 19%, rgba(110, 140, 255, 0.06), transparent 66%),
+    radial-gradient(1000px 760px at 100% 33%, rgba(92, 225, 230, 0.06), transparent 66%),
+    radial-gradient(900px 700px at 0% 47%, rgba(232, 238, 236, 0.04), transparent 66%),
+    radial-gradient(1100px 760px at 100% 61%, rgba(110, 140, 255, 0.06), transparent 66%),
+    radial-gradient(900px 700px at 0% 76%, rgba(92, 225, 230, 0.07), transparent 66%),
+    radial-gradient(1100px 700px at 70% 94%, rgba(92, 225, 230, 0.06), transparent 66%);
+}
+
 /* film grain — a quiet paper/sea texture over everything */
 body::after {
   content: '';
@@ -142,7 +266,7 @@ body::after {
   inset: 0;
   z-index: 90;
   pointer-events: none;
-  opacity: 0.045;
+  opacity: 0.055;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -330,6 +454,17 @@ html:lang(zh-CN) .h3 {
   font-size: 13px;
   line-height: 1.5;
   color: var(--fg-2);
+}
+
+/* raised panels: a soft, offset shadow so they sit above the sea */
+.traj,
+.mv,
+.sv,
+.rv,
+.pkg__tree,
+.role,
+.jt {
+  box-shadow: var(--shadow-panel);
 }
 
 /* marks an illustrative panel as an example, not real client data */

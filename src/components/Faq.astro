@@ -8,12 +8,14 @@ interface Props {
   title: string;
   items: { q: string; a: string }[];
   lang: Lang;
+  /** a section ground class, e.g. 'g-dusk' */
+  ground?: string;
 }
 
-const { id, title, items, lang } = Astro.props;
+const { id, title, items, lang, ground } = Astro.props;
 ---
 
-<section class="section" id={id} aria-labelledby={`${id}-title`}>
+<section class:list={['section', ground]} id={id} aria-labelledby={`${id}-title`}>
   <div class="wrap faq-grid">
     <div class="section-head">
       <h2 class="display h2" id={`${id}-title`} set:html={phrase(title, lang)} />

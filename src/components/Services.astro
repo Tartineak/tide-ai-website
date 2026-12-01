@@ -16,7 +16,7 @@ const s = t.services;
 const n = s.items.length;
 ---
 
-<section class="svc" id="services" aria-labelledby="svc-title" style={`--n: ${n}`}>
+<section class="svc tone-light seam-dawn" id="services" aria-labelledby="svc-title" style={`--n: ${n}`}>
   <div class="wrap svc__head">
     <h2 class="display h2" id="svc-title" set:html={phrase(s.title, lang)} />
   </div>
@@ -68,6 +68,8 @@ const n = s.items.length;
 
 <style>
   .svc {
+    /* dawn breaks here: from the night blue of the section above */
+    --dawn-from: #1f4253;
     position: relative;
     padding-top: clamp(96px, 14vh, 168px);
   }
@@ -108,7 +110,7 @@ const n = s.items.length;
 
   .svc__visual {
     position: relative;
-    height: clamp(340px, 62vw, 520px);
+    height: clamp(400px, 104vw, 520px);
   }
 
   /* ---------- desktop: sticky stage, one chapter at a time ---------- */

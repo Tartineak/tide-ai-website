@@ -97,7 +97,8 @@ const total = t.items.reduce((a, it) => a + it.got, 0);
 
   .rv__score b {
     font-weight: 400;
-    font-size: 40px;
+    /* a figure, never larger than the section headings */
+    font-size: clamp(26px, 2.6vw, 40px);
     line-height: 1;
     color: var(--fg);
     min-width: 1.1ch;

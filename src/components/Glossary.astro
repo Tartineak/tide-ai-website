@@ -11,7 +11,7 @@ const { lang } = Astro.props;
 const ins = getDict(lang).insights;
 ---
 
-<section class="section glossary" id="glossary" aria-labelledby="glossary-title">
+<section class="section glossary tone-light" id="glossary" aria-labelledby="glossary-title">
   <div class="wrap">
     <div class="section-head">
       <h2 class="display h2" id="glossary-title" set:html={phrase(ins.glossaryTitle, lang)} />

@@ -59,7 +59,7 @@ const formUrl = site.joinFormUrl;
   </section>
 
   <!-- 岗位 -->
-  <section class="section" id="roles" aria-labelledby="roles-title">
+  <section class="section tone-light seam-dawn" id="roles" aria-labelledby="roles-title">
     <div class="wrap">
       <div class="section-head">
         <h2 class="display h2" id="roles-title" set:html={phrase(j.rolesTitle, lang)} />
@@ -89,7 +89,7 @@ const formUrl = site.joinFormUrl;
   </section>
 
   <!-- 流程 -->
-  <section class="section steps-sec" id="process" aria-labelledby="steps-title">
+  <section class="section steps-sec tone-light" id="process" aria-labelledby="steps-title">
     <div class="wrap">
       <div class="section-head">
         <h2 class="display h2" id="steps-title" set:html={phrase(j.stepsTitle, lang)} />
@@ -109,10 +109,10 @@ const formUrl = site.joinFormUrl;
   </section>
 
   <!-- 常见问题 -->
-  <Faq id="faq" title={j.faqTitle} items={j.faq} lang={lang} />
+  <Faq id="faq" title={j.faqTitle} items={j.faq} lang={lang} ground="tone-light" />
 
   <!-- 报名 -->
-  <section class="section apply" id="apply" aria-labelledby="apply-title">
+  <section class="section apply tone-light" id="apply" aria-labelledby="apply-title">
     <div class="wrap apply__inner">
       <h2 class="display apply__title" id="apply-title" set:html={phrase(j.ctaTitle, lang)} />
       <div class="apply__actions">
@@ -197,7 +197,7 @@ const formUrl = site.joinFormUrl;
   /* ---------- roles ---------- */
   .roles {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
 
@@ -322,6 +322,10 @@ const formUrl = site.joinFormUrl;
   }
 
   @media (max-width: 1023px) {
+    .roles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .steps {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }

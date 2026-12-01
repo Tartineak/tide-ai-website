@@ -7,7 +7,6 @@ import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { mountTide } from './tide-gl';
 import { initServices } from './services';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -170,8 +169,16 @@ document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
   });
 });
 
-/* ---------------- WebGL tide ---------------- */
-document.querySelectorAll<HTMLCanvasElement>('canvas[data-tide-gl]').forEach((c) => mountTide(c));
+/* ---------------- 3D “cosmic tide” (loaded after the page is up) ---------------- */
+const tideCanvases = Array.from(document.querySelectorAll<HTMLCanvasElement>('canvas[data-tide-gl]'));
+if (tideCanvases.length) {
+  const load = () =>
+    import('./tide-3d')
+      .then(({ mountTide }) => tideCanvases.forEach((c) => mountTide(c)))
+      .catch(() => tideCanvases.forEach((c) => c.parentElement?.classList.add('no-gl')));
+  if ('requestIdleCallback' in window) window.requestIdleCallback(load, { timeout: 800 });
+  else window.setTimeout(load, 200);
+}
 
 /* ---------------- services chapters ---------------- */
 initServices(lenis, reduce);

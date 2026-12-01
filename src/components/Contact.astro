@@ -15,10 +15,11 @@ const rows = [
   { key: 'phone', label: c.rows.phone, value: site.contact.phone, href: site.contact.phone ? `tel:${site.contact.phone.replace(/\s+/g, '')}` : '', copy: true },
   { key: 'wechat', label: c.rows.wechat, value: site.contact.wechat, href: '', copy: true },
   { key: 'city', label: c.rows.city, value: c.cityValue, href: '', copy: false },
-];
+  // no public phone line: drop the row entirely instead of showing "coming soon"
+].filter((r) => r.key !== 'phone' || r.value);
 ---
 
-<section class="section contact" id="contact" aria-labelledby="contact-title">
+<section class="section contact tone-light" id="contact" aria-labelledby="contact-title">
   <div class="wrap contact__grid">
     <div class="contact__intro">
       <h2 class="display contact__title" id="contact-title" set:html={phrase(c.title, lang)} />
@@ -66,6 +67,9 @@ const rows = [
 <style>
   .contact {
     border-top: 1px solid var(--line);
+    background:
+      radial-gradient(55% 70% at 0% 100%, rgba(10, 127, 139, 0.1), transparent 70%),
+      var(--ink-1);
   }
 
   .contact__grid {

@@ -1,57 +1,103 @@
 ---
-// 临时标志：月亮 + 两道潮汐。正式 Logo 设计好后替换这里即可。
+/**
+ * Tide AI 标志「引潮」：横向结构。
+ *  - 右边的实心圆 = 月亮；左边的椭圆 = 被月球引力拉长的海水（潮汐隆起）。
+ *  - 椭圆中间刻意不放“地球”圆点：小尺寸下会被看成一只眼睛。
+ *  - 这正是潮汐的真实成因；寓意：AI 牵引数据的潮水。
+ *  - 全部实心/单线几何、无渐变：单色印刷、16px 图标都能看清。
+ * 字标：TIDE AI，适中字距的大写无衬线，AI 用次级色。
+ */
 interface Props {
+  /** 标志高度基准（px），图形与字标随之等比缩放 */
   size?: number;
+  wordmark?: boolean;
 }
-const { size = 28 } = Astro.props;
+const { size = 30, wordmark = true } = Astro.props;
+const h = Math.round(size * 0.74);
 ---
 
-<span class="logo">
-  <svg class="logo__mark" viewBox="0 0 32 32" width={size} height={size} aria-hidden="true">
-    <circle cx="16" cy="10.5" r="5.2" fill="currentColor"></circle>
-    <path
-      d="M3 20.2c3.25 0 3.25-2.6 6.5-2.6s3.25 2.6 6.5 2.6 3.25-2.6 6.5-2.6 3.25 2.6 6.5 2.6"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"></path>
-    <path
-      class="logo__tide"
-      d="M3 26.2c3.25 0 3.25-2.6 6.5-2.6s3.25 2.6 6.5 2.6 3.25-2.6 6.5-2.6 3.25 2.6 6.5 2.6"
-      fill="none"
-      stroke-width="2"
-      stroke-linecap="round"></path>
+<span class="logo" style={`--s: ${size / 30}`}>
+  <svg class="logo__mark" viewBox="0 0 48 24" width={h * 2} height={h} aria-hidden="true">
+    <g class="logo__sea">
+      <ellipse class="logo__bulge" cx="17" cy="12" rx="13" ry="8.6"></ellipse>
+    </g>
+    <circle class="logo__moon" cx="41" cy="12" r="4.4"></circle>
   </svg>
-  <span class="logo__word">Tide<span class="logo__ai">AI</span></span>
+  {
+    wordmark && (
+      <span class="logo__word">
+        <span class="logo__tide">TIDE</span>
+        <span class="logo__ai">AI</span>
+      </span>
+    )
+  }
 </span>
 
 <style>
   .logo {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: calc(11px * var(--s));
     color: var(--fg);
   }
 
-  .logo__tide {
+  .logo__mark {
+    flex: none;
+    overflow: visible;
+  }
+
+  .logo__bulge {
+    fill: none;
     stroke: var(--accent);
+    stroke-width: 2.2;
+  }
+
+  .logo__moon {
+    fill: currentColor;
+  }
+
+  .logo__sea,
+  .logo__moon {
+    transform-box: view-box;
+    transform-origin: 4px 12px;
+    transition: transform 0.6s var(--ease);
+  }
+
+  /* hover: the moon drifts out and pulls the sea a little further after it */
+  :global(a:hover) .logo__moon,
+  :global(a:focus-visible) .logo__moon {
+    transform: translateX(1.6px);
+  }
+
+  :global(a:hover) .logo__sea,
+  :global(a:focus-visible) .logo__sea {
+    transform: scaleX(1.07);
   }
 
   .logo__word {
     display: inline-flex;
     align-items: baseline;
-    gap: 6px;
-    font-family: var(--font-display);
-    font-size: 27px;
+    gap: 0.5em;
+    font-family: var(--font-sans);
+    font-size: calc(15px * var(--s));
     line-height: 1;
-    letter-spacing: -0.01em;
+    letter-spacing: 0.18em;
+  }
+
+  .logo__tide {
+    font-weight: 620;
   }
 
   .logo__ai {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.16em;
+    font-weight: 420;
     color: var(--fg-2);
-    transform: translateY(-3px);
+    margin-right: -0.18em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo__sea,
+    .logo__moon {
+      transition: none;
+    }
   }
 </style>

@@ -51,14 +51,50 @@ const altHref = Astro.props.alt ?? pagePath(alt, page);
         </a>
       </div>
     </div>
+    <p class="footer__credit">
+      <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">{t.footer.credit}</a>
+    </p>
+    <p class="footer__mark" aria-hidden="true">TIDE AI</p>
   </div>
 </footer>
 
 <style>
   .footer {
-    padding-block: clamp(56px, 8vw, 96px) 20px;
-    background: var(--ink-0);
+    padding-block: clamp(56px, 8vw, 96px) 0;
+    background: rgba(3, 8, 14, 0.55);
     border-top: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .footer__credit {
+    padding-top: 8px;
+    font-size: 12px;
+    color: var(--fg-3);
+  }
+
+  .footer__credit a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    transition: color 0.25s ease;
+  }
+
+  .footer__credit a:hover {
+    color: var(--fg-2);
+  }
+
+  /* oversized wordmark sinking below the footer edge, like a name on the waterline */
+  .footer__mark {
+    margin: clamp(24px, 4vw, 48px) 0 -0.2em;
+    font-family: var(--font-sans);
+    font-weight: 640;
+    font-size: clamp(72px, 17.5vw, 290px);
+    line-height: 1;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    color: var(--ink-3);
+    user-select: none;
+    pointer-events: none;
   }
 
   .footer__top {

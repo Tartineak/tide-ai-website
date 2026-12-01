@@ -1,6 +1,7 @@
 ---
 import { getDict, type Lang } from '../i18n';
 import { phrase } from '../lib/phrase';
+import { site } from '../site.config';
 
 interface Props {
   lang: Lang;
@@ -11,7 +12,7 @@ const t = getDict(lang);
 const tech = t.tech;
 ---
 
-<section class="section tech" id="technology" aria-labelledby="tech-title">
+<section class="section tech g-band tone-light" id="technology" aria-labelledby="tech-title">
   <div class="wrap">
     <div class="section-head">
       <h2 class="display h2" id="tech-title" set:html={phrase(tech.title, lang)} />
@@ -51,10 +52,120 @@ const tech = t.tech;
         }
       </ul>
     </div>
+
+    <article class="award" aria-labelledby="award-name">
+      <div class="award__mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="64" height="64">
+          <path d="M32 6 54 15v17c0 13-9.5 22.5-22 26C19.5 54.5 10 45 10 32V15z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"></path>
+          <path d="M21 33l7.5 7.5L44 25" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </div>
+      <div class="award__body">
+        <p class="award__label">{tech.award.label}</p>
+        <h3 class="award__name" id="award-name">
+          <span class="display">{tech.award.name}</span>
+          <span class="award__desc">{tech.award.desc}</span>
+        </h3>
+        <p class="award__text">{tech.award.text}</p>
+      </div>
+      <div class="award__side">
+        <p class="award__prize">{tech.award.prize}</p>
+        {
+          site.sceneguardUrl && (
+            <a class="btn btn--ghost btn--small" href={site.sceneguardUrl} target="_blank" rel="noopener">
+              {tech.award.link}
+            </a>
+          )
+        }
+      </div>
+    </article>
   </div>
 </section>
 
 <style>
+  /* ---------- open-source award ---------- */
+  .award {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(220px, 0.8fr);
+    gap: 20px clamp(24px, 3vw, 48px);
+    align-items: center;
+    margin-top: clamp(48px, 6vw, 80px);
+    padding: clamp(24px, 3vw, 40px);
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(80% 140% at 0% 0%, rgba(10, 127, 139, 0.1), transparent 60%),
+      var(--ink-2);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .award__mark {
+    color: var(--accent);
+  }
+
+  .award__body {
+    display: grid;
+    gap: 10px;
+  }
+
+  .award__label {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .award__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 16px;
+    font-weight: 400;
+  }
+
+  .award__name .display {
+    font-size: clamp(30px, 3vw, 44px);
+    line-height: 1.1;
+  }
+
+  .award__desc {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--fg-2);
+  }
+
+  .award__text {
+    max-width: 40em;
+    color: var(--fg-2);
+  }
+
+  .award__side {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+    padding-left: clamp(20px, 2.5vw, 40px);
+    border-left: 1px solid var(--line);
+  }
+
+  .award__prize {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--fg);
+  }
+
+  @media (max-width: 900px) {
+    .award {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .award__side {
+      grid-column: 1 / -1;
+      padding: 16px 0 0;
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+  }
+
   /* ---------- delivery package ---------- */
   .pkg {
     display: grid;

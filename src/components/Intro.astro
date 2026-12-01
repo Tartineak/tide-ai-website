@@ -8,10 +8,29 @@ interface Props {
 const t = getDict(Astro.props.lang);
 ---
 
-<section class="section intro" id="about" aria-labelledby="about-title">
+<section class="section intro g-halo" id="about" aria-labelledby="about-title">
   <div class="wrap">
     <h2 class="sr-only" id="about-title">{t.intro.title}</h2>
     <p class="display intro__statement" data-highlight>{t.intro.statement}</p>
+
+    <div class="intro__body">
+      <div class="intro__who">
+        <h3 class="intro__who-title">{t.intro.whoTitle}</h3>
+        {t.intro.who.map((p) => <p>{p}</p>)}
+      </div>
+      <ol class="intro__pillars">
+        {
+          t.intro.pillars.map((p, i) => (
+            <li class="intro__pillar">
+              <span class="mono">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
     <dl class="intro__facts">
       {
         t.intro.facts.map((f) => (
@@ -38,10 +57,56 @@ const t = getDict(Astro.props.lang);
     line-height: 1.5;
   }
 
+  /* who we are + what / how / why */
+  .intro__body {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(32px, 5vw, 88px);
+    margin-top: clamp(56px, 8vw, 104px);
+  }
+
+  .intro__who {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    color: var(--fg-2);
+    max-width: 34em;
+  }
+
+  .intro__who-title,
+  .intro__pillar h3 {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--fg);
+  }
+
+  .intro__pillars {
+    display: grid;
+    border-top: 1px solid var(--line);
+  }
+
+  .intro__pillar {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 9em) minmax(0, 1fr);
+    gap: 8px 20px;
+    align-items: baseline;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .intro__pillar .mono {
+    color: var(--accent);
+  }
+
+  .intro__pillar p {
+    color: var(--fg-2);
+  }
+
   .intro__facts {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-top: clamp(64px, 9vw, 120px);
+    margin-top: clamp(56px, 7vw, 96px);
     border-top: 1px solid var(--line);
   }
 
@@ -59,6 +124,22 @@ const t = getDict(Astro.props.lang);
   .intro__fact dd {
     font-size: clamp(22px, 2.1vw, 32px);
     line-height: 1.2;
+  }
+
+  @media (max-width: 960px) {
+    .intro__body {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .intro__pillar {
+      grid-template-columns: 36px minmax(0, 1fr);
+    }
+
+    .intro__pillar p {
+      grid-column: 2;
+    }
   }
 
   @media (max-width: 860px) {
