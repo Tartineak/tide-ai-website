@@ -36,23 +36,22 @@ npm run dev
 npm run build
 ```
 
-生成的 `dist/` 文件夹就是整个网站（纯静态文件），上传到服务器即可。香港服务器用 Nginx 的最小配置示例：
+生成的 `dist/` 文件夹就是整个网站（纯静态文件）。正式域名：**https://tideai.com.cn**（写在 `astro.config.mjs` 的 `site` 和 `src/site.config.ts` 的 `url`，换域名时两处一起改，`public/robots.txt` 和 `deploy/Caddyfile` 里的域名也要改）。
 
-```nginx
-server {
-  listen 80;
-  server_name your-domain.com;
-  root /var/www/tide-ai/dist;
-  index index.html;
-  error_page 404 /404.html;
-  location / { try_files $uri $uri/ =404; }
-  location /_astro/ { expires 1y; add_header Cache-Control "public, immutable"; }
-  gzip on;
-  gzip_types text/css application/javascript image/svg+xml;
-}
+### 部署到香港服务器（`deploy/` 文件夹）
+
+- `Caddyfile`：网页服务器 Caddy 的配置，会自动申请和续期 HTTPS 证书；`www` 自动跳转到主域名
+- `setup-server.sh`：服务器一次性初始化（装 Caddy、放配置、建网站目录），适用于 Ubuntu
+- `deploy.ps1`：一键部署（本机构建 → 打包上传 → 整体替换线上文件）
+
+准备：腾讯云控制台里 ① 域名解析加两条 A 记录（`@` 和 `www` 都指向服务器公网 IP）；② 服务器“防火墙”放行 TCP 80、443。
+
+```powershell
+# 第一次（会先装好 Caddy）
+powershell -ExecutionPolicy Bypass -File deploy\deploy.ps1 -Server 服务器IP -Key $HOME\.ssh\你的密钥.pem -Setup
+# 以后每次改完网站
+powershell -ExecutionPolicy Bypass -File deploy\deploy.ps1 -Server 服务器IP -Key $HOME\.ssh\你的密钥.pem
 ```
-
-域名确定后，同时填写 `astro.config.mjs` 的 `site` 和 `src/site.config.ts` 的 `url`。HTTPS 证书可用免费的 Let's Encrypt。
 
 ## 待补充
 
@@ -64,7 +63,8 @@ server {
 - [ ] 正式 Logo
 - [ ] 愿景里的路线图（“2027 年初 成立”等）请确认是否对外公开
 - [ ] 招募页的结算规则（“首个任务即正式任务”“未通过验收不计费”）请确认与实际一致
-- [ ] 上线后：域名、HTTPS、站点地图、百度/谷歌收录
+- [x] 域名 tideai.com.cn、站点地图（`/sitemap-index.xml`）、robots.txt
+- [ ] 上线后：确认 HTTPS 生效；在百度搜索资源平台、Google Search Console 提交站点地图
 
 ## 已定的规则（别随手改）
 

@@ -6,7 +6,7 @@ export const site = {
   name: 'Tide AI',
 
   /** 正式域名，例如 'https://www.your-domain.com'（同时改 astro.config.mjs 里的 site） */
-  url: '',
+  url: 'https://tideai.com.cn',
 
   contact: {
     /** 商务邮箱，例如 'hello@your-domain.com' */

@@ -8,3 +8,9 @@
 *.webp binary
 *.avif binary
 *.woff2 binary
+
+# shell scripts and the Caddy config run on the Linux server: always LF line endings
+*.sh text eol=lf
+deploy/Caddyfile text eol=lf
+# PowerShell 5.1 reads non-ASCII scripts correctly only with a UTF-8 BOM; keep CRLF for Windows
+*.ps1 text eol=crlf

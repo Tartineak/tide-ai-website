@@ -67,6 +67,7 @@ const abs = (p: string) => (site.url ? new URL(p, site.url).href : p);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content="Tide AI" />
+    {site.url && <meta property="og:url" content={abs(selfPath)} />}
     <script is:inline>
       (function () {
         var d = document.documentElement;

@@ -1,0 +1,38 @@
+# Caddy 网页服务器配置（服务器上的位置：/etc/caddy/Caddyfile）
+# Caddy 会自动为域名申请并续期 HTTPS 证书（Let's Encrypt），前提是：
+#   1) 域名已解析到这台服务器的公网 IP；2) 服务器防火墙放行了 80 和 443 端口。
+#
+# 网站文件放在 /var/www/tide-ai（由 deploy.ps1 上传）。
+
+tideai.com.cn {
+	root * /var/www/tide-ai
+	encode zstd gzip
+	file_server
+
+	# 安全相关的响应头
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "SAMEORIGIN"
+		-Server
+	}
+
+	# 带哈希的构建产物可以长期缓存；星空贴图等静态资源缓存一周
+	@hashed path /_astro/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	@static path /textures/* /assets/* /favicon.svg
+	header @static Cache-Control "public, max-age=604800"
+
+	# 找不到的页面显示网站自己的 404 页
+	handle_errors {
+		@notfound expression {err.status_code} == 404
+		rewrite @notfound /404.html
+		file_server
+	}
+}
+
+# 带 www 的地址统一跳到不带 www 的主域名
+www.tideai.com.cn {
+	redir https://tideai.com.cn{uri} permanent
+}
